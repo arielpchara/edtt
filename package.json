@@ -1,6 +1,6 @@
 {
   "name": "reditor",
-  "version": "0.3.0",
+  "version": "2.0.0",
   "description": "Edit files from your server in the browser.",
   "main": "dist/index.js",
   "files": [
@@ -40,9 +40,28 @@
       "cspell lint --no-progress --no-must-use-config"
     ]
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "cli",
+    "editor",
+    "remote",
+    "ssh",
+    "tunnel",
+    "devops",
+    "config"
+  ],
+  "author": "Ariel Pchara <ariel@pchara.com> (http://ariel.pchara.com/)",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arielpchara/reditor-v2.git"
+  },
+  "homepage": "https://github.com/arielpchara/reditor-v2#readme",
+  "bugs": {
+    "url": "https://github.com/arielpchara/reditor-v2/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "type": "commonjs",
   "devDependencies": {
     "@types/express": "^5.0.6",

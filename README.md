@@ -74,15 +74,6 @@ npx reditor serve ./app.conf --port 4000
 npx reditor tunnel user@that-server --port=8080 --remote-port 4000
 ```
 
-Not on npm yet? Run it straight from GitHub:
-
-```bash
-npx github:arielpchara/reditor-v2 serve ./config.yaml
-npx github:arielpchara/reditor-v2 tunnel user@that-server --port=8080
-```
-
-`npx` downloads, builds, and runs the CLI. First run needs the network; later runs use the cache.
-
 ### Docker demo
 
 `serve` binds **127.0.0.1 inside the container**. HTTP is not published — not on `0.0.0.0`, not on the host. The only way in is SSH on `127.0.0.1:2222`, then `reditor tunnel`.
