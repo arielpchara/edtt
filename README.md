@@ -10,7 +10,7 @@
 
 **Editor Tunnel: edit files from your server in the browser.**
 
-[![npx](https://img.shields.io/badge/npx-edtt-ff2d55?style=flat-square)](https://www.npmjs.com/package/edtt)
+[![npx](https://img.shields.io/badge/npx-%40arielpchara%2Fedtt-ff2d55?style=flat-square)](https://www.npmjs.com/package/@arielpchara/edtt)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-ISC-blue?style=flat-square)](#license)
 [![typescript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square)](https://www.typescriptlang.org)
@@ -19,14 +19,14 @@ SSH into a box. Fight vim. Save a YAML file. Or serve the file on the box, tunne
 
 ```bash
 # On the server
-npx edtt serve /etc/nginx/nginx.conf
+npx @arielpchara/edtt serve /etc/nginx/nginx.conf
 
 # On your laptop — leave this running
-npx edtt tunnel user@that-server --port=8080
+npx @arielpchara/edtt tunnel user@that-server --port=8080
 ```
 
 ```
-$ npx edtt tunnel user@that-server --port=8080
+$ npx @arielpchara/edtt tunnel user@that-server --port=8080
 
   🚇 SSH tunnel
       http://localhost:8080  →  user@that-server:3000
@@ -51,10 +51,10 @@ Requires [Node.js](https://nodejs.org) 20 or newer. **Recommended:** tunnel from
 
 ```bash
 # 1. On the server
-npx edtt serve ./config.yaml
+npx @arielpchara/edtt serve ./config.yaml
 
 # 2. On your laptop — leave this open (survives serve restarts)
-npx edtt tunnel user@that-server --port=8080
+npx @arielpchara/edtt tunnel user@that-server --port=8080
 ```
 
 The editor opens at `http://localhost:8080` when the tunnel is up.
@@ -62,17 +62,17 @@ The editor opens at `http://localhost:8080` when the tunnel is up.
 Same machine (no SSH):
 
 ```bash
-npx edtt serve ./config.yaml
+npx @arielpchara/edtt serve ./config.yaml
 # then open http://localhost:3000
 ```
 
 ```bash
 # Create the file if it does not exist
-npx edtt serve ./new.yaml --create
+npx @arielpchara/edtt serve ./new.yaml --create
 
 # Serve on a non-default port — match it with --remote-port
-npx edtt serve ./app.conf --port 4000
-npx edtt tunnel user@that-server --port=8080 --remote-port 4000
+npx @arielpchara/edtt serve ./app.conf --port 4000
+npx @arielpchara/edtt tunnel user@that-server --port=8080 --remote-port 4000
 ```
 
 ### Open in VS Code
@@ -89,7 +89,7 @@ Click it, or run **edtt: Open Link…** in VS Code and paste it. The extension o
 The link uses the address you connected to. If your laptop reaches the server another way (NAT, jump host, SSH alias), or you ran `serve` with `sudo`, pass it yourself:
 
 ```bash
-npx edtt serve ./config.yaml --ssh-target user@that-server
+npx @arielpchara/edtt serve ./config.yaml --ssh-target user@that-server
 ```
 
 The extension is not on the Marketplace yet. Build and install it from a clone:
@@ -111,7 +111,7 @@ docker compose up --build
 On your laptop:
 
 ```bash
-npx edtt tunnel demo@127.0.0.1 --port=8080 --ssh-port 2222 -i demo/.ssh/id_ed25519
+npx @arielpchara/edtt tunnel demo@127.0.0.1 --port=8080 --ssh-port 2222 -i demo/.ssh/id_ed25519
 ```
 
 The compose entrypoint writes `demo/.ssh/id_ed25519` on first boot. Open `http://localhost:8080`. Edits land in `./demo` on the host.
@@ -128,18 +128,18 @@ The compose entrypoint writes `demo/.ssh/id_ed25519` on first boot. Open `http:/
 - **3-strike lockout** — with OTP on, three bad attempts and the process exits
 - **SSH tunnel** — `edtt tunnel --port=8080` on your laptop; stays up when you stop and restart `serve`; opens the editor in your browser when the tunnel is up
 - **Fail-fast validation** — refuses directories, binary files, and anything over 512 KB
-- **Zero install** — `npx edtt serve <file>` / `npx edtt tunnel <target>`
+- **Zero install** — `npx @arielpchara/edtt serve <file>` / `npx @arielpchara/edtt tunnel <target>`
 
 ## CLI
 
-The npm package is `edtt`. Installed globally
-(`npm install -g edtt`), the command is `edtt`. Add `--version` to print the installed version or
+The npm package is `@arielpchara/edtt`. Installed globally
+(`npm install -g @arielpchara/edtt`), the command is `edtt`. Add `--version` to print the installed version or
 `--help` to list the commands.
 
 ### `serve` — run on the server
 
 ```bash
-npx edtt serve <file> [options]
+npx @arielpchara/edtt serve <file> [options]
 ```
 
 | Argument / option | Default | Description |
@@ -161,7 +161,7 @@ If the file does not exist and you omit `--create`, you get a confirmation promp
 ### `tunnel` — run on your laptop (recommended)
 
 ```bash
-npx edtt tunnel <user@host> [--port 8080]
+npx @arielpchara/edtt tunnel <user@host> [--port 8080]
 ```
 
 | Argument / option | Default | Description |

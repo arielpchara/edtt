@@ -2,7 +2,7 @@
 
 Open a file from your server in a normal VS Code tab. Saving writes it back to the server through an SSH tunnel.
 
-1. SSH into the server and run `npx edtt serve ./config.yaml`.
+1. SSH into the server and run `npx @arielpchara/edtt serve ./config.yaml`.
 2. Click the `vscode://` link it prints, or run **edtt: Open Link…** and paste it.
 3. Edit and save as usual.
 
