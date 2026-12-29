@@ -1,4 +1,4 @@
-import { parseCli, parseServeCommand } from '../../../adapters/cli/program';
+import { buildProgram, parseCli, parseServeCommand } from '../../../adapters/cli/program';
 
 const argv = (...args: string[]) => ['node', 'bin.js', 'serve', ...args];
 const tunnelArgv = (...args: string[]) => ['node', 'bin.js', 'tunnel', ...args];
@@ -176,5 +176,14 @@ describe('parseCli', () => {
       return;
     }
     expect(parsed.file).toBe('myfile.ts');
+  });
+});
+
+describe('buildProgram', () => {
+  it.each(['--version', '-V'])('prints the version with %s', (flag) => {
+    const write = jest.fn();
+    const program = buildProgram('1.2.3').exitOverride().configureOutput({ writeOut: write });
+    expect(() => program.parse(['node', 'bin.js', flag])).toThrow('1.2.3');
+    expect(write).toHaveBeenCalledWith('1.2.3\n');
   });
 });

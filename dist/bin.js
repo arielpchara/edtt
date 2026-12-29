@@ -44,9 +44,12 @@ var TUNNEL_DEFAULTS = {
   identity: void 0,
   https: false
 };
-var buildProgram = () => {
+var buildProgram = (version) => {
   const program = new import_commander.Command();
   program.name("reditor").description("Edit files from your server in the browser.");
+  if (version !== void 0) {
+    program.version(version);
+  }
   program.command("serve", { isDefault: true }).description("Start the web server").argument("[file]", "Path to the file to edit in the browser").option("-p, --port <port>", "Port to listen on", "3000").option("-H, --host <host>", "Host to bind to", "localhost").option(
     "--enable-security",
     "Require OTP and JWT (off by default; SSH tunnel is the auth)",
@@ -57,8 +60,8 @@ var buildProgram = () => {
   });
   return program;
 };
-var parseCli = (argv) => {
-  const program = buildProgram();
+var parseCli = (argv, version) => {
+  const program = buildProgram(version);
   program.parse(argv);
   const invokedTunnel = argv.slice(2)[0] === "tunnel";
   if (invokedTunnel) {
@@ -71,11 +74,21 @@ var parseCli = (argv) => {
   return { command: "serve", opts, file: cmd?.args[0] };
 };
 
+// src/adapters/cli/packageVersion.ts
+var import_fs = __toESM(require("fs"));
+var readPackageVersion = (packageJsonPath) => {
+  const pkg = JSON.parse(import_fs.default.readFileSync(packageJsonPath, "utf8"));
+  if (typeof pkg === "object" && pkg !== null && "version" in pkg && typeof pkg.version === "string") {
+    return pkg.version;
+  }
+  throw new Error(`No version found in ${packageJsonPath}`);
+};
+
 // src/adapters/http/server.ts
 var import_express2 = __toESM(require("express"));
 var import_https = __toESM(require("https"));
 var import_http = __toESM(require("http"));
-var import_fs = __toESM(require("fs"));
+var import_fs2 = __toESM(require("fs"));
 var import_selfsigned = __toESM(require("selfsigned"));
 
 // src/adapters/http/handlers.ts
@@ -421,8 +434,8 @@ var resolveTlsOptions = async (config, logger2) => {
       keyPath: config.keyPath
     });
     return {
-      cert: import_fs.default.readFileSync(config.certPath, "utf8"),
-      key: import_fs.default.readFileSync(config.keyPath, "utf8")
+      cert: import_fs2.default.readFileSync(config.certPath, "utf8"),
+      key: import_fs2.default.readFileSync(config.keyPath, "utf8")
     };
   }
   logger2.info("No TLS cert configured; generating self-signed certificate for development");
@@ -546,11 +559,11 @@ var loadConfig = (overrides = {}) => ({
 });
 
 // src/adapters/logger/logger.ts
-var import_fs2 = __toESM(require("fs"));
+var import_fs3 = __toESM(require("fs"));
 var import_path5 = __toESM(require("path"));
 var import_winston = __toESM(require("winston"));
 var LOG_DIR = import_path5.default.resolve(process.cwd(), "logs");
-import_fs2.default.mkdirSync(LOG_DIR, { recursive: true });
+import_fs3.default.mkdirSync(LOG_DIR, { recursive: true });
 var LOG_FILE_ID = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-");
 var logFilePath = import_path5.default.join(LOG_DIR, `reditor-${LOG_FILE_ID}.log`);
 var consoleFormat = import_winston.default.format.combine(
@@ -588,7 +601,7 @@ var logger = {
 };
 
 // src/adapters/files/reader.ts
-var import_fs3 = __toESM(require("fs"));
+var import_fs4 = __toESM(require("fs"));
 var import_path7 = __toESM(require("path"));
 
 // src/core/files/validator.ts
@@ -621,10 +634,10 @@ var readFile = (rootDir, relativePath) => {
   if (!isWithinRoot(rootDir, resolvedPath)) {
     return { ok: false, error: { kind: "PATH_TRAVERSAL", path: relativePath } };
   }
-  if (!import_fs3.default.existsSync(resolvedPath)) {
+  if (!import_fs4.default.existsSync(resolvedPath)) {
     return { ok: false, error: { kind: "NOT_FOUND", path: relativePath } };
   }
-  const stat = import_fs3.default.statSync(resolvedPath);
+  const stat = import_fs4.default.statSync(resolvedPath);
   if (stat.isDirectory()) {
     return { ok: false, error: { kind: "IS_DIRECTORY", path: relativePath } };
   }
@@ -641,7 +654,7 @@ var readFile = (rootDir, relativePath) => {
   }
   let buf;
   try {
-    buf = import_fs3.default.readFileSync(resolvedPath);
+    buf = import_fs4.default.readFileSync(resolvedPath);
   } catch (e) {
     return {
       ok: false,
@@ -658,11 +671,11 @@ var readFile = (rootDir, relativePath) => {
 };
 
 // src/adapters/files/writer.ts
-var import_fs4 = __toESM(require("fs"));
+var import_fs5 = __toESM(require("fs"));
 var errorMessage2 = (e) => e instanceof Error ? e.message : String(e);
 var unlinkIfExists = (filePath) => {
   try {
-    import_fs4.default.unlinkSync(filePath);
+    import_fs5.default.unlinkSync(filePath);
   } catch {
     return;
   }
@@ -677,11 +690,11 @@ var writeFile = (absolutePath, content) => {
   }
   const tmpPath = `${absolutePath}.${process.pid}.tmp`;
   try {
-    import_fs4.default.writeFileSync(tmpPath, content, "utf8");
+    import_fs5.default.writeFileSync(tmpPath, content, "utf8");
     try {
-      import_fs4.default.renameSync(tmpPath, absolutePath);
+      import_fs5.default.renameSync(tmpPath, absolutePath);
     } catch {
-      import_fs4.default.copyFileSync(tmpPath, absolutePath);
+      import_fs5.default.copyFileSync(tmpPath, absolutePath);
       unlinkIfExists(tmpPath);
     }
     return { ok: true };
@@ -695,12 +708,12 @@ var writeFile = (absolutePath, content) => {
 };
 
 // src/adapters/files/creator.ts
-var import_fs5 = __toESM(require("fs"));
+var import_fs6 = __toESM(require("fs"));
 var import_path8 = __toESM(require("path"));
 var createFile = (filePath) => {
   try {
-    import_fs5.default.mkdirSync(import_path8.default.dirname(filePath), { recursive: true });
-    import_fs5.default.writeFileSync(filePath, "", { flag: "wx" });
+    import_fs6.default.mkdirSync(import_path8.default.dirname(filePath), { recursive: true });
+    import_fs6.default.writeFileSync(filePath, "", { flag: "wx" });
     return { ok: true };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
@@ -709,13 +722,13 @@ var createFile = (filePath) => {
 };
 
 // src/adapters/files/validate.ts
-var import_fs6 = __toESM(require("fs"));
+var import_fs7 = __toESM(require("fs"));
 var errorMessage3 = (e) => e instanceof Error ? e.message : String(e);
 var validateFile = (absolutePath) => {
-  if (!import_fs6.default.existsSync(absolutePath)) {
+  if (!import_fs7.default.existsSync(absolutePath)) {
     return { ok: false, error: { kind: "NOT_FOUND", path: absolutePath } };
   }
-  const stat = import_fs6.default.statSync(absolutePath);
+  const stat = import_fs7.default.statSync(absolutePath);
   if (stat.isDirectory()) {
     return { ok: false, error: { kind: "IS_DIRECTORY", path: absolutePath } };
   }
@@ -732,7 +745,7 @@ var validateFile = (absolutePath) => {
   }
   let buf;
   try {
-    buf = import_fs6.default.readFileSync(absolutePath);
+    buf = import_fs7.default.readFileSync(absolutePath);
   } catch (e) {
     return {
       ok: false,
@@ -746,13 +759,13 @@ var validateFile = (absolutePath) => {
 };
 
 // src/adapters/files/meta.ts
-var import_fs7 = __toESM(require("fs"));
+var import_fs8 = __toESM(require("fs"));
 var detectShebang = (filepath) => {
   try {
-    const fd = import_fs7.default.openSync(filepath, "r");
+    const fd = import_fs8.default.openSync(filepath, "r");
     const buf = Buffer.alloc(2);
-    const bytesRead = import_fs7.default.readSync(fd, buf, 0, 2, 0);
-    import_fs7.default.closeSync(fd);
+    const bytesRead = import_fs8.default.readSync(fd, buf, 0, 2, 0);
+    import_fs8.default.closeSync(fd);
     return bytesRead === 2 && buf[0] === 35 && buf[1] === 33;
   } catch {
     return false;
@@ -760,7 +773,7 @@ var detectShebang = (filepath) => {
 };
 var readFileMeta = (absolutePath) => {
   try {
-    const sizeBytes = import_fs7.default.statSync(absolutePath).size;
+    const sizeBytes = import_fs8.default.statSync(absolutePath).size;
     return { sizeBytes, hasShebang: detectShebang(absolutePath) };
   } catch {
     return { sizeBytes: 0, hasShebang: false };
@@ -1219,7 +1232,10 @@ var runServe = async (parsed) => {
   });
 };
 async function main() {
-  const parsed = parseCli(process.argv);
+  const parsed = parseCli(
+    process.argv,
+    readPackageVersion(import_path9.default.join(__dirname, "..", "package.json"))
+  );
   if (parsed.command === "tunnel") {
     await runTunnel(parsed);
     return;
