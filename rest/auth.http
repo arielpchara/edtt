@@ -3,13 +3,13 @@
 # Use the REST Client VS Code extension to run these requests.
 #
 # OTP is OFF by default. Start the server:
-#   npx reditor serve <file>
+#   npx edtt serve <file>
 #
 # To require OTP + JWT:
-#   npx reditor serve <file> --enable-security
+#   npx edtt serve <file> --enable-security
 #
 # For testing with a predictable OTP (TEST ONLY):
-#   npx reditor serve <file> --enable-security --force-otp 123
+#   npx edtt serve <file> --enable-security --force-otp 123
 
 @host = localhost
 @port = 3000
