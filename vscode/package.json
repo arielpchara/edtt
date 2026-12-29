@@ -7,7 +7,7 @@
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/arielpchara/reditor-v2.git",
+    "url": "git+https://github.com/arielpchara/edtt.git",
     "directory": "vscode"
   },
   "engines": {
