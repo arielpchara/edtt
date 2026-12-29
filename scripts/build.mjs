@@ -15,7 +15,7 @@ const shared = {
   platform: 'node',
   format: 'cjs',
   packages: 'external',
-  target: 'node18',
+  target: 'node20',
   // minify:true
 };
 

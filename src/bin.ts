@@ -1,5 +1,6 @@
 import path from 'path';
 import { parseCli, ParsedServeCommand, ParsedTunnelCommand } from './adapters/cli/program';
+import { readPackageVersion } from './adapters/cli/packageVersion';
 import { startServer } from './adapters/http';
 import { generateOtp } from './core/security';
 import { DEFAULT_TUNNEL_REMOTE_HOST, isValidPort, isValidTarget } from './core/tunnel';
@@ -296,7 +297,10 @@ const runServe = async (parsed: ParsedServeCommand): Promise<void> => {
 };
 
 async function main(): Promise<void> {
-  const parsed = parseCli(process.argv);
+  const parsed = parseCli(
+    process.argv,
+    readPackageVersion(path.join(__dirname, '..', 'package.json')),
+  );
   if (parsed.command === 'tunnel') {
     await runTunnel(parsed);
     return;

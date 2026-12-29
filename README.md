@@ -11,7 +11,7 @@
 **Edit files from your server in the browser.**
 
 [![npx](https://img.shields.io/badge/npx-reditor-ff2d55?style=flat-square)](https://www.npmjs.com/package/reditor)
-[![node](https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square)](https://nodejs.org)
+[![node](https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-ISC-blue?style=flat-square)](#license)
 [![typescript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square)](https://www.typescriptlang.org)
 
@@ -46,7 +46,7 @@ SSH is the lock. Zero install. Keep `serve` bound to localhost — the tunnel is
 
 ## Quick start
 
-Requires [Node.js](https://nodejs.org) 18 or newer. **Recommended:** tunnel from your laptop so the editor stays on localhost on the server.
+Requires [Node.js](https://nodejs.org) 20 or newer. **Recommended:** tunnel from your laptop so the editor stays on localhost on the server.
 
 ```bash
 # 1. On the server
@@ -92,7 +92,7 @@ The compose entrypoint writes `demo/.ssh/id_ed25519` on first boot. Open `http:/
 
 ## Features
 
-- **Browser editor** — syntax highlighting from the file extension (`yaml`, `json`, `nginx.conf`, and more)
+- **Browser editor** — syntax highlighting from the file extension (`yaml`, `json`, `sh`, and more); other files, such as `.conf`, open as plain text
 - **Save from the browser** — one click or **⌘S** / **Ctrl+S**; the button stays off until the file is dirty
 - **Session history** — restore earlier saves from this run without leaving the page
 - **Status bar** — serve state, tunnel, directory, host, and port at the bottom of the editor
@@ -104,6 +104,8 @@ The compose entrypoint writes `demo/.ssh/id_ed25519` on first boot. Open `http:/
 - **Zero install** — `npx reditor serve <file>` / `npx reditor tunnel <target>`
 
 ## CLI
+
+`reditor --version` prints the installed version. `reditor --help` lists the commands.
 
 ### `serve` — run on the server
 

@@ -50,10 +50,14 @@ const TUNNEL_DEFAULTS: TunnelOptions = {
   https: false,
 };
 
-export const buildProgram = (): Command => {
+export const buildProgram = (version?: string): Command => {
   const program = new Command();
 
   program.name('reditor').description('Edit files from your server in the browser.');
+
+  if (version !== undefined) {
+    program.version(version);
+  }
 
   program
     .command('serve', { isDefault: true })
@@ -90,8 +94,8 @@ export const buildProgram = (): Command => {
   return program;
 };
 
-export const parseCli = (argv: string[]): ParsedCli => {
-  const program = buildProgram();
+export const parseCli = (argv: string[], version?: string): ParsedCli => {
+  const program = buildProgram(version);
   program.parse(argv);
 
   const invokedTunnel = argv.slice(2)[0] === 'tunnel';

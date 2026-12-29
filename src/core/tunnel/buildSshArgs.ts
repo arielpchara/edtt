@@ -1,6 +1,7 @@
 import { TunnelRequest } from './types';
 
-export const DEFAULT_TUNNEL_REMOTE_HOST = '127.0.0.1';
+// Must match serve's default host. `localhost` lets sshd try both ::1 and 127.0.0.1.
+export const DEFAULT_TUNNEL_REMOTE_HOST = 'localhost';
 
 export const buildSshArgs = (request: TunnelRequest): string[] => {
   const args: string[] = [
