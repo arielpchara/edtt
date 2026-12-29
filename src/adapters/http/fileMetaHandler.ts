@@ -41,10 +41,10 @@ const getMimeType = (filepath: string): string => {
 export const makeFileMetaHandler = ({ config, logger, files }: HttpRuntime): RouteHandler => {
   return (_req: Request, res: Response): void => {
     const filename = path.basename(config.file);
-    const { sizeBytes, hasShebang } = files.meta(config.file);
+    const { sizeBytes, mtimeMs, hasShebang } = files.meta(config.file);
     const type = getMimeType(config.file);
 
     logger.debug('Served file metadata', { filename, size: sizeBytes, type, hasShebang });
-    res.json({ filename, size: sizeBytes, type, hasShebang });
+    res.json({ filename, path: config.file, size: sizeBytes, mtimeMs, type, hasShebang });
   };
 };

@@ -17,7 +17,11 @@ describe('readFileMeta', () => {
   it('returns size and hasShebang false for a plain file', () => {
     const filePath = path.join(tmpDir, 'a.txt');
     fs.writeFileSync(filePath, 'hello');
-    expect(readFileMeta(filePath)).toEqual({ sizeBytes: 5, hasShebang: false });
+    expect(readFileMeta(filePath)).toEqual({
+      sizeBytes: 5,
+      mtimeMs: Math.trunc(fs.statSync(filePath).mtimeMs),
+      hasShebang: false,
+    });
   });
 
   it('detects a shebang', () => {
@@ -29,6 +33,7 @@ describe('readFileMeta', () => {
   it('returns zeros when the file is missing', () => {
     expect(readFileMeta(path.join(tmpDir, 'missing.txt'))).toEqual({
       sizeBytes: 0,
+      mtimeMs: 0,
       hasShebang: false,
     });
   });

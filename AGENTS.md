@@ -47,7 +47,8 @@ src/
 │   ├── security/                # OTP, JWT types, TokenService port
 │   ├── logging/                 # Logger port
 │   ├── tunnel/                  # SSH tunnel types, ssh args, TunnelOpener port
-│   └── browser/                 # editor URL, open-command, waitUntilReady
+│   ├── browser/                 # editor URL, open-command, waitUntilReady
+│   └── vscode/                  # vscode:// link build/parse, SSH login detection
 ├── adapters/                    # Implementations that talk to the outside world
 │   ├── cli/                     # commander.js (program.ts, promptCreate.ts)
 │   ├── http/                    # Express HTTP server + route handlers
@@ -60,6 +61,7 @@ src/
 ├── bin.ts                       # Composition root (npx entry)
 └── index.ts                     # Public library API
 web/                             # Vite + React editor UI
+vscode/                          # VS Code extension (imports src/core only, except in tests)
 rest/                            # REST Client .http scenarios
 ```
 
@@ -89,6 +91,10 @@ HTTP handlers must not import `adapters/logger`, `adapters/files`, or `adapters/
 | `npm run build:all` | Backend + web production build |
 | `npm test` | Backend unit tests (Jest) |
 | `npm run test:web` | Web unit tests (Vitest + jsdom) |
+| `npm run build:vscode` | Bundle the VS Code extension → `vscode/dist/` |
+| `npm run package:vscode` | Build the extension `.vsix` |
+| `npm run test:vscode` | VS Code extension tests (Jest); needs `npm install --prefix vscode` |
+| `npm run typecheck:vscode` | TypeScript check (extension) |
 | `npm run test:coverage` | Tests + coverage report |
 | `npm run format` | Auto-format with Prettier |
 | `npm run typecheck` | TypeScript check (backend) |

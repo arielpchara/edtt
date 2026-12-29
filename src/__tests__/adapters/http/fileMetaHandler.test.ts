@@ -38,7 +38,8 @@ describe('makeFileMetaHandler', () => {
     const res = await request(buildApp(buildConfig(filePath))).get('/file-meta');
     expect(res.status).toBe(200);
     expect(res.body.filename).toBe('config.ts');
-    expect(res.body.fullpath).toBeUndefined();
+    expect(res.body.path).toBe(filePath);
+    expect(res.body.mtimeMs).toBe(Math.trunc(fs.statSync(filePath).mtimeMs));
     expect(res.body.size).toBe(Buffer.byteLength(content));
     expect(res.body.type).toBe('text/typescript');
     expect(res.body.hasShebang).toBe(false);
@@ -63,6 +64,7 @@ describe('makeFileMetaHandler', () => {
     const res = await request(buildApp(buildConfig(filePath))).get('/file-meta');
     expect(res.status).toBe(200);
     expect(res.body.size).toBe(0);
+    expect(res.body.mtimeMs).toBe(0);
     expect(res.body.type).toBe('application/json');
     expect(res.body.hasShebang).toBe(false);
   });

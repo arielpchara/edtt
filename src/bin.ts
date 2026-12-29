@@ -17,6 +17,7 @@ import { generateKeyPair, createTokenService } from './adapters/security';
 import { promptCreateFile } from './adapters/cli/promptCreate';
 import { createSshTunnelOpener } from './adapters/tunnel';
 import { createBrowserOpener, probeHealth } from './adapters/browser';
+import { buildVscodeLink, isLinkableTarget, resolveServeLink } from './core/vscode';
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
@@ -61,6 +62,9 @@ const runTunnel = async (parsed: ParsedTunnelCommand): Promise<void> => {
     '     Leave this running. Restart serve on the server without resetting the tunnel.\n',
   );
   process.stdout.write('     The editor opens in your browser when the tunnel is up.\n');
+  process.stdout.write(
+    `     VS Code: ${buildVscodeLink({ kind: 'local', port: localPort, useTls })}\n`,
+  );
   process.stdout.write('\n');
 
   const identity = parsed.opts.identity;
@@ -206,6 +210,18 @@ const runServe = async (parsed: ParsedServeCommand): Promise<void> => {
     process.exit(1);
   }
 
+  const { sshTarget } = opts;
+  if (sshTarget !== undefined && !isLinkableTarget(sshTarget)) {
+    logger.error('Invalid SSH target', { sshTarget });
+    process.exit(1);
+  }
+
+  const sshPort = opts.sshPort === undefined ? undefined : Number(opts.sshPort);
+  if (sshPort !== undefined && !isValidPort(sshPort)) {
+    logger.error('Invalid SSH port', { sshPort: opts.sshPort });
+    process.exit(1);
+  }
+
   const tokenTtl = Number(opts.tokenTtl);
   if (!Number.isFinite(tokenTtl) || tokenTtl <= 0) {
     logger.error('Invalid token TTL', { tokenTtl: opts.tokenTtl });
@@ -294,6 +310,23 @@ const runServe = async (parsed: ParsedServeCommand): Promise<void> => {
     files,
     tokens: createTokenService(),
   });
+
+  const link = resolveServeLink({
+    sshTarget,
+    sshPort,
+    port: config.port,
+    useTls: config.useTls,
+    env: process.env,
+  });
+  process.stdout.write('\n');
+  process.stdout.write('  Open in VS Code\n');
+  process.stdout.write(`     ${buildVscodeLink(link)}\n`);
+  if (link.kind === 'local') {
+    process.stdout.write(
+      '     Works on this machine only. On a server, pass --ssh-target user@host.\n',
+    );
+  }
+  process.stdout.write('\n');
 };
 
 async function main(): Promise<void> {

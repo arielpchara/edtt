@@ -35,7 +35,9 @@ var SERVE_DEFAULTS = {
   tokenTtl: "300",
   forceOtp: void 0,
   create: false,
-  https: false
+  https: false,
+  sshTarget: void 0,
+  sshPort: void 0
 };
 var TUNNEL_DEFAULTS = {
   port: "8080",
@@ -54,7 +56,10 @@ var buildProgram = (version) => {
     "--enable-security",
     "Require OTP and JWT (off by default; SSH tunnel is the auth)",
     false
-  ).option("--token-ttl <seconds>", "JWT token time-to-live in seconds", "300").option("--force-otp <otp>", "[TEST ONLY] Override the generated OTP with a fixed value").option("--create", "Create the file if it does not exist (skips confirmation prompt)", false).option("--https", "Serve over HTTPS (off by default)", false).action(() => {
+  ).option("--token-ttl <seconds>", "JWT token time-to-live in seconds", "300").option("--force-otp <otp>", "[TEST ONLY] Override the generated OTP with a fixed value").option("--create", "Create the file if it does not exist (skips confirmation prompt)", false).option("--https", "Serve over HTTPS (off by default)", false).option(
+    "--ssh-target <target>",
+    "SSH target for the VS Code link, as your laptop reaches this machine (default: detected)"
+  ).option("--ssh-port <port>", "SSH port for the VS Code link (default: detected)").action(() => {
   });
   program.command("tunnel").description("Open an SSH tunnel from this machine to a remote reditor serve").argument("[target]", "SSH target (user@host or an SSH config Host)").option("-p, --port <port>", "Local port to listen on", "8080").option("--remote-port <port>", "Remote reditor serve port", "3000").option("--ssh-port <port>", "SSH port on the target host").option("-i, --identity <file>", "SSH private key").option("--https", "Remote serve uses HTTPS (off by default)", false).action(() => {
   });
@@ -301,10 +306,10 @@ var getMimeType = (filepath) => {
 var makeFileMetaHandler = ({ config, logger: logger2, files }) => {
   return (_req, res) => {
     const filename = import_path2.default.basename(config.file);
-    const { sizeBytes, hasShebang } = files.meta(config.file);
+    const { sizeBytes, mtimeMs, hasShebang } = files.meta(config.file);
     const type = getMimeType(config.file);
     logger2.debug("Served file metadata", { filename, size: sizeBytes, type, hasShebang });
-    res.json({ filename, size: sizeBytes, type, hasShebang });
+    res.json({ filename, path: config.file, size: sizeBytes, mtimeMs, type, hasShebang });
   };
 };
 
@@ -773,10 +778,11 @@ var detectShebang = (filepath) => {
 };
 var readFileMeta = (absolutePath) => {
   try {
-    const sizeBytes = import_fs8.default.statSync(absolutePath).size;
-    return { sizeBytes, hasShebang: detectShebang(absolutePath) };
+    const stat = import_fs8.default.statSync(absolutePath);
+    const mtimeMs = Math.trunc(stat.mtimeMs);
+    return { sizeBytes: stat.size, mtimeMs, hasShebang: detectShebang(absolutePath) };
   } catch {
-    return { sizeBytes: 0, hasShebang: false };
+    return { sizeBytes: 0, mtimeMs: 0, hasShebang: false };
   }
 };
 
@@ -976,6 +982,47 @@ var probeHealth = (url) => new Promise((resolve) => {
   });
 });
 
+// src/core/vscode/link.ts
+var VSCODE_EXTENSION_ID = "arielpchara.reditor";
+var DEFAULT_SSH_PORT = 22;
+var LINK_TARGET = /^[A-Za-z0-9_.:][A-Za-z0-9_.:@-]*$/;
+var isLinkableTarget = (target) => LINK_TARGET.test(target);
+var buildLinkQuery = (link) => {
+  const tls = link.useTls ? "&https=1" : "";
+  if (link.kind === "local") {
+    return `port=${link.port}${tls}`;
+  }
+  const sshPort = link.sshPort === void 0 || link.sshPort === DEFAULT_SSH_PORT ? "" : `&sshPort=${link.sshPort}`;
+  return `target=${link.target}${sshPort}&port=${link.remotePort}${tls}`;
+};
+var buildVscodeLink = (link) => `vscode://${VSCODE_EXTENSION_ID}/open?${buildLinkQuery(link)}`;
+
+// src/core/vscode/serveLink.ts
+var detectSshLogin = (env) => {
+  const [, , host, rawPort] = (env.SSH_CONNECTION ?? "").split(" ");
+  const user = env.SUDO_USER ?? env.USER ?? env.LOGNAME;
+  const sshPort = Number(rawPort);
+  if (!host || !user || !isValidPort(sshPort)) {
+    return void 0;
+  }
+  const target = `${user}@${host}`;
+  return isLinkableTarget(target) ? { target, sshPort } : void 0;
+};
+var resolveServeLink = (request) => {
+  const { port, useTls } = request;
+  const login = request.sshTarget === void 0 ? detectSshLogin(request.env) : { target: request.sshTarget, sshPort: void 0 };
+  if (login === void 0) {
+    return { kind: "local", port, useTls };
+  }
+  return {
+    kind: "ssh",
+    target: login.target,
+    sshPort: request.sshPort ?? login.sshPort,
+    remotePort: port,
+    useTls
+  };
+};
+
 // src/bin.ts
 var LOOPBACK_HOSTS = /* @__PURE__ */ new Set(["localhost", "127.0.0.1", "::1"]);
 var runTunnel = async (parsed) => {
@@ -1016,6 +1063,10 @@ var runTunnel = async (parsed) => {
     "     Leave this running. Restart serve on the server without resetting the tunnel.\n"
   );
   process.stdout.write("     The editor opens in your browser when the tunnel is up.\n");
+  process.stdout.write(
+    `     VS Code: ${buildVscodeLink({ kind: "local", port: localPort, useTls })}
+`
+  );
   process.stdout.write("\n");
   const identity = parsed.opts.identity;
   logger.info("Opening SSH tunnel", {
@@ -1146,6 +1197,16 @@ var runServe = async (parsed) => {
     logger.error("Invalid port", { port: opts.port });
     process.exit(1);
   }
+  const { sshTarget } = opts;
+  if (sshTarget !== void 0 && !isLinkableTarget(sshTarget)) {
+    logger.error("Invalid SSH target", { sshTarget });
+    process.exit(1);
+  }
+  const sshPort = opts.sshPort === void 0 ? void 0 : Number(opts.sshPort);
+  if (sshPort !== void 0 && !isValidPort(sshPort)) {
+    logger.error("Invalid SSH port", { sshPort: opts.sshPort });
+    process.exit(1);
+  }
   const tokenTtl = Number(opts.tokenTtl);
   if (!Number.isFinite(tokenTtl) || tokenTtl <= 0) {
     logger.error("Invalid token TTL", { tokenTtl: opts.tokenTtl });
@@ -1230,6 +1291,23 @@ var runServe = async (parsed) => {
     files,
     tokens: createTokenService()
   });
+  const link = resolveServeLink({
+    sshTarget,
+    sshPort,
+    port: config.port,
+    useTls: config.useTls,
+    env: process.env
+  });
+  process.stdout.write("\n");
+  process.stdout.write("  Open in VS Code\n");
+  process.stdout.write(`     ${buildVscodeLink(link)}
+`);
+  if (link.kind === "local") {
+    process.stdout.write(
+      "     Works on this machine only. On a server, pass --ssh-target user@host.\n"
+    );
+  }
+  process.stdout.write("\n");
 };
 async function main() {
   const parsed = parseCli(

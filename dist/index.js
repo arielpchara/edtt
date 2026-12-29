@@ -24,10 +24,12 @@ __export(index_exports, {
   buildHealthUrl: () => buildHealthUrl,
   buildOpenUrlCommand: () => buildOpenUrlCommand,
   buildSshArgs: () => buildSshArgs,
+  buildVscodeLink: () => buildVscodeLink,
   generateOtp: () => generateOtp,
   isValidPort: () => isValidPort,
   isValidTarget: () => isValidTarget,
-  loadConfig: () => loadConfig
+  loadConfig: () => loadConfig,
+  parseLinkQuery: () => parseLinkQuery
 });
 module.exports = __toCommonJS(index_exports);
 
@@ -98,14 +100,52 @@ var buildOpenUrlCommand = (url, platform) => {
   }
   return { command: "xdg-open", args: [url] };
 };
+
+// src/core/vscode/link.ts
+var VSCODE_EXTENSION_ID = "arielpchara.reditor";
+var DEFAULT_SSH_PORT = 22;
+var LINK_TARGET = /^[A-Za-z0-9_.:][A-Za-z0-9_.:@-]*$/;
+var isLinkableTarget = (target) => LINK_TARGET.test(target);
+var buildLinkQuery = (link) => {
+  const tls = link.useTls ? "&https=1" : "";
+  if (link.kind === "local") {
+    return `port=${link.port}${tls}`;
+  }
+  const sshPort = link.sshPort === void 0 || link.sshPort === DEFAULT_SSH_PORT ? "" : `&sshPort=${link.sshPort}`;
+  return `target=${link.target}${sshPort}&port=${link.remotePort}${tls}`;
+};
+var buildVscodeLink = (link) => `vscode://${VSCODE_EXTENSION_ID}/open?${buildLinkQuery(link)}`;
+var parseLinkQuery = (query) => {
+  const params = new URLSearchParams(query);
+  const port = Number(params.get("port") ?? "");
+  if (!isValidPort(port)) {
+    return { ok: false, error: "The link has no valid port" };
+  }
+  const useTls = params.get("https") === "1";
+  const target = params.get("target");
+  if (target === null) {
+    return { ok: true, link: { kind: "local", port, useTls } };
+  }
+  if (!isLinkableTarget(target)) {
+    return { ok: false, error: "The link has an invalid SSH target" };
+  }
+  const rawSshPort = params.get("sshPort");
+  const sshPort = rawSshPort === null ? void 0 : Number(rawSshPort);
+  if (sshPort !== void 0 && !isValidPort(sshPort)) {
+    return { ok: false, error: "The link has an invalid SSH port" };
+  }
+  return { ok: true, link: { kind: "ssh", target, sshPort, remotePort: port, useTls } };
+};
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   buildEditorUrl,
   buildHealthUrl,
   buildOpenUrlCommand,
   buildSshArgs,
+  buildVscodeLink,
   generateOtp,
   isValidPort,
   isValidTarget,
-  loadConfig
+  loadConfig,
+  parseLinkQuery
 });

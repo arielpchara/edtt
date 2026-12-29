@@ -1,0 +1,51 @@
+{
+  "name": "reditor",
+  "displayName": "Reditor",
+  "description": "Open a file from your server in VS Code and save it back over SSH.",
+  "version": "0.1.0",
+  "publisher": "arielpchara",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arielpchara/reditor-v2.git",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ssh",
+    "remote",
+    "config",
+    "tunnel"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onUri",
+    "onFileSystem:reditor"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "reditor.openLink",
+        "title": "Open Link…",
+        "category": "Reditor"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/vscode": "~1.90.0"
+  }
+}

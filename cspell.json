@@ -33,6 +33,7 @@
     "OTP",
     "HTTPS",
     "npx",
+    "LOGNAME",
     "oneline"
   ]
 }

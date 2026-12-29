@@ -4,3 +4,5 @@ coverage
 .reditor/
 logs/
 demo/
+vscode/dist
+*.vsix

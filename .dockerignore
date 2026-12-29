@@ -8,3 +8,5 @@ demo
 dist
 .reditor
 *.log
+vscode/dist
+vscode/node_modules

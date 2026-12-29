@@ -37,6 +37,8 @@ export type FileCreateResult = { ok: true } | { ok: false; error: FileCreateErro
 
 export type FileMetaInfo = {
   sizeBytes: number;
+  /** Last modification time in whole milliseconds; 0 when the file is missing. */
+  mtimeMs: number;
   hasShebang: boolean;
 };
 

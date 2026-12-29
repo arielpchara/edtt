@@ -29,6 +29,20 @@ describe('parseServeCommand', () => {
     expect(opts.https).toBe(true);
   });
 
+  it('leaves the SSH link options undefined by default', () => {
+    const { opts } = parseServeCommand(argv('myfile.ts'));
+    expect(opts.sshTarget).toBeUndefined();
+    expect(opts.sshPort).toBeUndefined();
+  });
+
+  it('parses --ssh-target and --ssh-port', () => {
+    const { opts } = parseServeCommand(
+      argv('myfile.ts', '--ssh-target', 'demo@box', '--ssh-port', '2222'),
+    );
+    expect(opts.sshTarget).toBe('demo@box');
+    expect(opts.sshPort).toBe('2222');
+  });
+
   it('parses --port', () => {
     const { opts } = parseServeCommand(argv('myfile.ts', '--port', '8080'));
     expect(opts.port).toBe('8080');

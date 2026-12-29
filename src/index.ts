@@ -6,3 +6,5 @@ export { buildSshArgs, isValidPort, isValidTarget } from './core/tunnel';
 export type { TunnelRequest, TunnelSession, TunnelOpener } from './core/tunnel';
 export { buildEditorUrl, buildHealthUrl, buildOpenUrlCommand } from './core/browser';
 export type { BrowserOpener, OpenUrlCommand, OpenUrlResult } from './core/browser';
+export { buildVscodeLink, parseLinkQuery } from './core/vscode';
+export type { VscodeLink, VscodeLinkResult } from './core/vscode';

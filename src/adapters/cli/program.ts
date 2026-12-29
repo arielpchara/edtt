@@ -8,6 +8,8 @@ export type ServeOptions = {
   forceOtp: string | undefined;
   create: boolean;
   https: boolean;
+  sshTarget: string | undefined;
+  sshPort: string | undefined;
 };
 
 export type TunnelOptions = {
@@ -40,6 +42,8 @@ const SERVE_DEFAULTS: ServeOptions = {
   forceOtp: undefined,
   create: false,
   https: false,
+  sshTarget: undefined,
+  sshPort: undefined,
 };
 
 const TUNNEL_DEFAULTS: TunnelOptions = {
@@ -74,6 +78,11 @@ export const buildProgram = (version?: string): Command => {
     .option('--force-otp <otp>', '[TEST ONLY] Override the generated OTP with a fixed value')
     .option('--create', 'Create the file if it does not exist (skips confirmation prompt)', false)
     .option('--https', 'Serve over HTTPS (off by default)', false)
+    .option(
+      '--ssh-target <target>',
+      'SSH target for the VS Code link, as your laptop reaches this machine (default: detected)',
+    )
+    .option('--ssh-port <port>', 'SSH port for the VS Code link (default: detected)')
     .action(() => {
       // action is handled in bin.ts to keep this file pure/testable
     });

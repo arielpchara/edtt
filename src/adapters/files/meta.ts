@@ -15,9 +15,10 @@ const detectShebang = (filepath: string): boolean => {
 
 export const readFileMeta = (absolutePath: string): FileMetaInfo => {
   try {
-    const sizeBytes = fs.statSync(absolutePath).size;
-    return { sizeBytes, hasShebang: detectShebang(absolutePath) };
+    const stat = fs.statSync(absolutePath);
+    const mtimeMs = Math.trunc(stat.mtimeMs);
+    return { sizeBytes: stat.size, mtimeMs, hasShebang: detectShebang(absolutePath) };
   } catch {
-    return { sizeBytes: 0, hasShebang: false };
+    return { sizeBytes: 0, mtimeMs: 0, hasShebang: false };
   }
 };

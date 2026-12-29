@@ -32,6 +32,7 @@ $ npx reditor tunnel user@that-server --port=8080
       http://localhost:8080  →  user@that-server:3000
      Leave this running. Restart serve on the server without resetting the tunnel.
      The editor opens in your browser when the tunnel is up.
+     VS Code: vscode://arielpchara.reditor/open?port=8080
 ```
 
 The editor opens in your browser when the tunnel is up. Edit. Hit **⌘S** / **Ctrl+S**.
@@ -74,6 +75,31 @@ npx reditor serve ./app.conf --port 4000
 npx reditor tunnel user@that-server --port=8080 --remote-port 4000
 ```
 
+### Open in VS Code
+
+With the [VS Code extension](./vscode/README.md) on your laptop you can skip `reditor tunnel`. SSH into the server and run `serve`; it prints a link:
+
+```text
+  Open in VS Code
+     vscode://arielpchara.reditor/open?target=user@that-server&port=3000
+```
+
+Click it, or run **Reditor: Open Link…** in VS Code and paste it. The extension opens the SSH tunnel, and the file opens in a normal tab. **⌘S** / **Ctrl+S** saves it on the server.
+
+The link uses the address you connected to. If your laptop reaches the server another way (NAT, jump host, SSH alias), or you ran `serve` with `sudo`, pass it yourself:
+
+```bash
+npx reditor serve ./config.yaml --ssh-target user@that-server
+```
+
+The extension is not on the Marketplace yet. Build and install it from a clone:
+
+```bash
+npm install && npm install --prefix vscode
+npm run package:vscode
+code --install-extension vscode/reditor-0.1.0.vsix
+```
+
 ### Docker demo
 
 `serve` binds **127.0.0.1 inside the container**. HTTP is not published — not on `0.0.0.0`, not on the host. The only way in is SSH on `127.0.0.1:2222`, then `reditor tunnel`.
@@ -94,6 +120,7 @@ The compose entrypoint writes `demo/.ssh/id_ed25519` on first boot. Open `http:/
 
 - **Browser editor** — syntax highlighting from the file extension (`yaml`, `json`, `sh`, and more); other files, such as `.conf`, open as plain text
 - **Save from the browser** — one click or **⌘S** / **Ctrl+S**; the button stays off until the file is dirty
+- **VS Code** — `serve` prints a link that opens the file in VS Code and saves it back over SSH
 - **Session history** — restore earlier saves from this run without leaving the page
 - **Status bar** — serve state, tunnel, directory, host, and port at the bottom of the editor
 - **HTTPS (opt-in)** — `--https` generates a self-signed cert (or bring your own)
@@ -122,6 +149,8 @@ npx reditor serve <file> [options]
 | `--token-ttl <seconds>` | `300` | JWT lifetime in seconds (with `--enable-security`) |
 | `--enable-security` | `false` | Require OTP + JWT |
 | `--https` | `false` | Serve over HTTPS |
+| `--ssh-target <target>` | detected | SSH target in the VS Code link |
+| `--ssh-port <port>` | detected | SSH port in the VS Code link |
 
 If `<file>` is missing, a directory, too large, or binary, Reditor prints an error and exits before opening a port.
 
@@ -181,7 +210,7 @@ Auth is a `Authorization: Bearer <jwt>` header when `--enable-security` is on.
 | `GET` | `/health` | no | `{ "status": "ok", "securityEnabled": false }` |
 | `POST` | `/auth/exchange-token` | OTP body | `{ "otp": "482910" }` → JWT. Missing when security is off. 3 failures → process exit |
 | `GET` | `/status` | JWT | Serve host, port, directory, TLS, security |
-| `GET` | `/file-meta` | JWT | Filename, size, type |
+| `GET` | `/file-meta` | JWT | Filename, path, size, modification time, type |
 | `GET` | `/file` | JWT | Raw file content |
 | `PUT` | `/file` | JWT | `{ "content": "…" }` → `204` |
 
@@ -192,6 +221,8 @@ npm install
 npm run dev            # HTTP server with live reload
 npm test               # backend unit tests (Jest)
 npm run test:web       # UI tests (Vitest)
+npm run test:vscode    # VS Code extension tests (Jest)
+npm run package:vscode # build the extension .vsix
 npm run build:all      # CLI + web production build
 npm run typecheck      # TypeScript
 npm run format         # Prettier
@@ -201,11 +232,12 @@ Hexagonal architecture (ports and adapters). Conventions live in [AGENTS.md](./A
 
 ```
 src/
-├── core/          # ports + pure domain (files, security, logging, tunnel, browser)
+├── core/          # ports + pure domain (files, security, logging, tunnel, browser, vscode)
 ├── adapters/      # cli, http, files, security, logger, tunnel, browser
 ├── config/        # AppConfig
 └── bin.ts         # composition root
 web/               # React + Vite editor (built to dist/web/)
+vscode/            # VS Code extension
 docs/              # Static landing page, ready for GitHub Pages
 rest/              # REST Client .http scenarios
 ```
