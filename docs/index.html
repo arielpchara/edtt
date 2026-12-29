@@ -83,6 +83,30 @@
       </ol>
 
       <section class="section">
+        <h2>Or edit in VS Code</h2>
+        <p>
+          The extension opens the SSH tunnel for you, so you can skip <code>edtt tunnel</code>.
+          <a href="https://github.com/arielpchara/edtt/releases/latest/download/edtt.vsix"
+            >Download edtt.vsix</a
+          >, then install it on your laptop:
+        </p>
+        <div class="command">
+          <pre><code>code --install-extension edtt.vsix <span class="command__flag">--force</span></code></pre>
+          <button class="command__copy" type="button" hidden>Copy</button>
+        </div>
+        <p>SSH into the server and start <code>serve</code> on the file:</p>
+        <div class="command">
+          <pre><code>npx @arielpchara/edtt serve ./config.yaml</code></pre>
+          <button class="command__copy" type="button" hidden>Copy</button>
+        </div>
+        <p>
+          Click the <code>vscode://</code> link it prints, or run <strong>edtt: Open Link…</strong>
+          in VS Code and paste it. The file opens in a normal tab, and saving writes it back to the
+          server.
+        </p>
+      </section>
+
+      <section class="section">
         <h2>Good to know</h2>
         <dl class="facts">
           <div>
