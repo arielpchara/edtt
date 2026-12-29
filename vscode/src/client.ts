@@ -97,7 +97,7 @@ export const createClient = (port: number, useTls: boolean): EdttClient => {
         const { securityEnabled } = parseJson(body);
         return typeof securityEnabled === 'boolean'
           ? { ok: true, value: securityEnabled }
-          : fail('REJECTED', `Port ${port} is not a edtt server`);
+          : fail('REJECTED', `Port ${port} is not an edtt server`);
       }),
     exchangeOtp: (otp) =>
       request('/auth/exchange-token', { method: 'POST', json: { otp } }, (body) => {
