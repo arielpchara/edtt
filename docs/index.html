@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reditor: edit files from your server in the browser</title>
+    <meta
+      name="description"
+      content="Serve one file on the server, tunnel from your laptop over SSH, and edit it in the browser."
+    />
+    <meta property="og:title" content="Reditor" />
+    <meta property="og:description" content="Edit files from your server in the browser." />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='white' stroke='%23ff2d55' stroke-width='8'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead__inner">
+        <span class="masthead__name">Reditor</span>
+        <nav class="masthead__nav" aria-label="Project links">
+          <a href="https://github.com/arielpchara/reditor-v2">GitHub</a>
+          <a href="https://www.npmjs.com/package/reditor">npm</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <h1>Edit files from your server in the browser.</h1>
+        <p>
+          Serve one file on the server, open an SSH tunnel from your laptop, and change it in a real
+          editor. All it needs is Node.js 18 or newer.
+        </p>
+      </section>
+
+      <ol class="route">
+        <li class="stop">
+          <h2>On the server</h2>
+          <p>Point <code>serve</code> at the file. It listens on localhost only.</p>
+          <div class="command">
+            <pre><code>npx reditor serve ./config.yaml</code></pre>
+            <button class="command__copy" type="button" hidden>Copy</button>
+          </div>
+        </li>
+        <li class="stop">
+          <h2>On your laptop</h2>
+          <p>
+            Open the tunnel with the SSH config and keys you already have. Leave it running: if SSH
+            drops, it reconnects.
+          </p>
+          <div class="command">
+            <pre><code>npx reditor tunnel user@that-server <span class="command__flag">--port=8080</span></code></pre>
+            <button class="command__copy" type="button" hidden>Copy</button>
+          </div>
+        </li>
+        <li class="stop stop--last">
+          <h2>In your browser</h2>
+          <p>
+            The editor opens by itself once the tunnel is up. Edit, then press <kbd>⌘S</kbd> or
+            <kbd>Ctrl+S</kbd> to write the file on the server.
+          </p>
+          <picture>
+            <source
+              media="(max-width: 600px)"
+              srcset="./editor-narrow.png"
+              width="800"
+              height="1120"
+            />
+            <img
+              class="stop__shot"
+              src="./editor.png"
+              width="2080"
+              height="1120"
+              alt="Reditor with config.yaml open: highlighted YAML, an active Save button, and a status bar showing Serve and Tunnel both on."
+            />
+          </picture>
+        </li>
+      </ol>
+
+      <section class="section">
+        <h2>Good to know</h2>
+        <dl class="facts">
+          <div>
+            <dt>Undo a bad save</dt>
+            <dd>The history drawer restores any earlier save from the current session.</dd>
+          </div>
+          <div>
+            <dt>Switch files, keep the tunnel</dt>
+            <dd>Stop <code>serve</code> and start it on another file. The tunnel stays up.</dd>
+          </div>
+          <div>
+            <dt>Text files up to 512 KB</dt>
+            <dd>Directories, binaries and larger files are refused before a port opens.</dd>
+          </div>
+          <div>
+            <dt>Works without SSH too</dt>
+            <dd>
+              On the same machine, run <code>serve</code> and open
+              <code>http://localhost:3000</code>.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section">
+        <h2>SSH is the lock</h2>
+        <p>
+          By default there is no login and no HTTPS, because the server only answers on localhost
+          and the tunnel is the way in. If you bind it to another address, turn both on:
+        </p>
+        <div class="command">
+          <pre><code>npx reditor serve ./config.yaml <span class="command__flag">--host</span> 0.0.0.0 <span class="command__flag">--enable-security</span> <span class="command__flag">--https</span></code></pre>
+          <button class="command__copy" type="button" hidden>Copy</button>
+        </div>
+        <p>
+          <code>--enable-security</code> asks for a one-time 6-digit code, and three wrong attempts
+          stop the process. <code>--https</code> uses a self-signed certificate unless you supply
+          your own.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <a href="https://github.com/arielpchara/reditor-v2#cli">All commands and options</a>
+        <a href="https://github.com/arielpchara/reditor-v2/issues">Report an issue</a>
+        <span>ISC license. Built with AI assistance.</span>
+      </div>
+    </footer>
+
+    <script>
+      if (navigator.clipboard) {
+        document.querySelectorAll('.command').forEach((command) => {
+          const button = command.querySelector('.command__copy');
+          button.hidden = false;
+          button.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(command.querySelector('code').textContent);
+              button.textContent = 'Copied';
+            } catch {
+              button.textContent = 'Copy failed';
+            }
+            setTimeout(() => {
+              button.textContent = 'Copy';
+            }, 2000);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
