@@ -24,7 +24,7 @@
         <span class="masthead__name">Reditor</span>
         <nav class="masthead__nav" aria-label="Project links">
           <a href="https://github.com/arielpchara/reditor-v2">GitHub</a>
-          <a href="https://www.npmjs.com/package/reditor">npm</a>
+          <a href="https://www.npmjs.com/package/edtt">npm</a>
         </nav>
       </div>
     </header>
@@ -43,7 +43,7 @@
           <h2>On the server</h2>
           <p>Point <code>serve</code> at the file. It listens on localhost only.</p>
           <div class="command">
-            <pre><code>npx reditor serve ./config.yaml</code></pre>
+            <pre><code>npx edtt serve ./config.yaml</code></pre>
             <button class="command__copy" type="button" hidden>Copy</button>
           </div>
         </li>
@@ -54,7 +54,7 @@
             drops, it reconnects.
           </p>
           <div class="command">
-            <pre><code>npx reditor tunnel user@that-server <span class="command__flag">--port=8080</span></code></pre>
+            <pre><code>npx edtt tunnel user@that-server <span class="command__flag">--port=8080</span></code></pre>
             <button class="command__copy" type="button" hidden>Copy</button>
           </div>
         </li>
@@ -114,7 +114,7 @@
           and the tunnel is the way in. If you bind it to another address, turn both on:
         </p>
         <div class="command">
-          <pre><code>npx reditor serve ./config.yaml <span class="command__flag">--host</span> 0.0.0.0 <span class="command__flag">--enable-security</span> <span class="command__flag">--https</span></code></pre>
+          <pre><code>npx edtt serve ./config.yaml <span class="command__flag">--host</span> 0.0.0.0 <span class="command__flag">--enable-security</span> <span class="command__flag">--https</span></code></pre>
           <button class="command__copy" type="button" hidden>Copy</button>
         </div>
         <p>

@@ -237,7 +237,7 @@ const runServe = async (parsed: ParsedServeCommand): Promise<void> => {
     process.stdout.write('\n');
     process.stdout.write('  Open (no OTP)\n');
     process.stdout.write(
-      '     Use `reditor tunnel` from your laptop. The editor opens without a code.\n',
+      '     Use `npx edtt tunnel` from your laptop. The editor opens without a code.\n',
     );
     if (!LOOPBACK_HOSTS.has(opts.host)) {
       logger.warn(

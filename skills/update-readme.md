@@ -43,8 +43,8 @@ Before writing, read the following sources to understand the current state of th
 
 ### Step 2 — Keep the product voice
 
-- Display name is **Reditor**. CLI / npm name is `reditor`.
-- Heading is `# Reditor` (capital R). Commands stay `npx reditor …`.
+- Display name is **Reditor**. The npm package is `edtt`; the installed commands are `edtt` and `reditor`.
+- Heading is `# Reditor` (capital R). Commands stay `npx edtt …`.
 - Write in plain English. Short sentences. No jargon unless the CLI already uses it.
 - Do **not** invent capabilities that don't exist in code.
 - Do **not** document `--force-otp` (test-only).
@@ -88,7 +88,7 @@ Use this exact structure. Do not add or remove top-level sections unless the pro
 > Why-it-exists — 2–4 sentences. Who it is for.
 
 \`\`\`bash
-npx reditor serve <file>
+npx edtt serve <file>
 \`\`\`
 
 <!-- terminal demo matching src/bin.ts stdout -->

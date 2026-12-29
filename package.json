@@ -1,5 +1,5 @@
 {
-  "name": "reditor",
+  "name": "edtt",
   "version": "2.0.0",
   "description": "Edit files from your server in the browser.",
   "main": "dist/index.js",
@@ -7,6 +7,7 @@
     "dist"
   ],
   "bin": {
+    "edtt": "dist/bin.js",
     "reditor": "dist/bin.js"
   },
   "scripts": {

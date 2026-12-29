@@ -14,5 +14,5 @@ GET {{baseUrl}}/health
 
 ### Health check — server is running (OTP on)
 # Expected: 200 {"status":"ok","securityEnabled":true}
-# Start with: npx reditor serve <file> --enable-security
+# Start with: npx edtt serve <file> --enable-security
 GET {{baseUrl}}/health
