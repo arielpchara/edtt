@@ -45,7 +45,7 @@ describe('createSshTunnelOpener', () => {
     const [command, args, options] = spawnFn.mock.calls[0];
     expect(command).toBe('ssh');
     expect(args[0]).toBe('-N');
-    expect(args).toContain('8080:127.0.0.1:3000');
+    expect(args).toContain('8080:localhost:3000');
     expect(args[args.length - 1]).toBe('user@box');
     expect(options.stdio).toBe('inherit');
     session.close();

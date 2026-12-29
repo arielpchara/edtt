@@ -466,7 +466,7 @@ var startServer = (runtime) => new Promise((resolve, reject) => {
 });
 
 // src/core/tunnel/buildSshArgs.ts
-var DEFAULT_TUNNEL_REMOTE_HOST = "127.0.0.1";
+var DEFAULT_TUNNEL_REMOTE_HOST = "localhost";
 var buildSshArgs = (request) => {
   const args = [
     "-N",

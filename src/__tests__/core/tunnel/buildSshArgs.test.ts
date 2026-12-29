@@ -1,4 +1,5 @@
 import { buildSshArgs, DEFAULT_TUNNEL_REMOTE_HOST } from '../../../core/tunnel/buildSshArgs';
+import { loadConfig } from '../../../config';
 import { TunnelRequest } from '../../../core/tunnel/types';
 
 const request = (overrides: Partial<TunnelRequest> = {}): TunnelRequest => ({
@@ -9,12 +10,29 @@ const request = (overrides: Partial<TunnelRequest> = {}): TunnelRequest => ({
   ...overrides,
 });
 
+describe('DEFAULT_TUNNEL_REMOTE_HOST', () => {
+  const originalHost = process.env.HOST;
+
+  afterEach(() => {
+    if (originalHost === undefined) {
+      delete process.env.HOST;
+    } else {
+      process.env.HOST = originalHost;
+    }
+  });
+
+  it('matches the host serve binds to by default', () => {
+    delete process.env.HOST;
+    expect(DEFAULT_TUNNEL_REMOTE_HOST).toBe(loadConfig().host);
+  });
+});
+
 describe('buildSshArgs', () => {
   it('opens a local forward with no remote command so the session outlives serve', () => {
     const args = buildSshArgs(request());
     expect(args[0]).toBe('-N');
     expect(args).toContain('-L');
-    expect(args).toContain('8080:127.0.0.1:3000');
+    expect(args).toContain('8080:localhost:3000');
     expect(args[args.length - 1]).toBe('user@box');
   });
 
@@ -33,12 +51,12 @@ describe('buildSshArgs', () => {
 
   it('uses the requested local and remote ports', () => {
     const args = buildSshArgs(request({ localPort: 9090, remotePort: 4000 }));
-    expect(args).toContain('9090:127.0.0.1:4000');
+    expect(args).toContain('9090:localhost:4000');
   });
 
   it('forwards to the given remote host on the server', () => {
-    const args = buildSshArgs(request({ remoteHost: 'localhost' }));
-    expect(args).toContain('8080:localhost:3000');
+    const args = buildSshArgs(request({ remoteHost: '10.0.0.5' }));
+    expect(args).toContain('8080:10.0.0.5:3000');
   });
 
   it('omits -p when sshPort is unset', () => {
