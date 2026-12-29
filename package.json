@@ -30,14 +30,14 @@
   },
   "lint-staged": {
     "*.{ts,tsx}": [
-      "cspell lint --no-progress --no-must-use-config",
+      "cspell lint --no-progress --no-must-find-files",
       "prettier --check"
     ],
     "*.css": [
       "prettier --check"
     ],
     "*.{md,html}": [
-      "cspell lint --no-progress --no-must-use-config"
+      "cspell lint --no-progress --no-must-find-files"
     ]
   },
   "keywords": [
