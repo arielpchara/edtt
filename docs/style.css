@@ -177,7 +177,8 @@ dd code {
   margin-top: 6px;
 }
 
-.stop__shot {
+.stop__shot,
+.section__shot {
   display: block;
   width: 100%;
   height: auto;
@@ -227,6 +228,38 @@ dd code {
 
 .command__copy[hidden] {
   display: none;
+}
+
+/* ─── Download ───────────────────────────────────────────────────────────── */
+
+.download {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--line);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.download__icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 6px;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.download:hover {
+  text-decoration: underline;
+}
+
+.download:focus-visible {
+  outline-color: var(--text);
 }
 
 /* ─── Sections ───────────────────────────────────────────────────────────── */
