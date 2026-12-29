@@ -115,6 +115,15 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
 git tag v<new-version>
 ```
 
+### Step 8 — Publish
+
+Only when the user asks to release. Pushing a `v*` tag runs `.github/workflows/publish.yml`, which
+tests, builds, and publishes to npm through trusted publishing (no token needed):
+
+```bash
+git push origin main v<new-version>
+```
+
 ---
 
 ## Version bump decision table
