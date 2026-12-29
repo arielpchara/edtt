@@ -93,6 +93,12 @@ If the web UI also changed in this release, bump `web/package.json` to the same 
 cd web && npm version <major|minor|patch> --no-git-tag-version && cd ..
 ```
 
+If the VS Code extension also changed, bump it too. It has its own version number:
+
+```bash
+cd vscode && npm version <major|minor|patch> --no-git-tag-version && cd ..
+```
+
 ### Step 6 — Verify
 
 ```bash
@@ -107,6 +113,7 @@ npm test        # must pass
 git add package.json package-lock.json
 # Include web/package.json if it was updated:
 # git add web/package.json
+# Include vscode/package.json and vscode/package-lock.json if they were updated
 
 git commit -m "chore(release): bump version to <new-version>
 
@@ -118,7 +125,8 @@ git tag v<new-version>
 ### Step 8 — Publish
 
 Only when the user asks to release. Pushing a `v*` tag runs `.github/workflows/publish.yml`, which
-tests, builds, and publishes to npm through trusted publishing (no token needed):
+tests, builds, and publishes to npm through trusted publishing (no token needed). It then attaches
+the VS Code extension to the GitHub release as `edtt.vsix`:
 
 ```bash
 git push origin main v<new-version>

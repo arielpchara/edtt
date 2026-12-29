@@ -92,7 +92,13 @@ The link uses the address you connected to. If your laptop reaches the server an
 npx @arielpchara/edtt serve ./config.yaml --ssh-target user@that-server
 ```
 
-The extension is not on the Marketplace yet. Build and install it from a clone:
+The extension is not on the Marketplace yet. Download [`edtt.vsix`](https://github.com/arielpchara/edtt/releases/latest/download/edtt.vsix) from the latest GitHub release, then install it:
+
+```bash
+code --install-extension edtt.vsix --force
+```
+
+Or build and install it from a clone:
 
 ```bash
 npm install && npm install --prefix vscode
