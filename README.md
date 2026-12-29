@@ -230,6 +230,9 @@ npm run typecheck      # TypeScript
 npm run format         # Prettier
 ```
 
+The landing page in `docs/` is published to <https://arielpchara.github.io/edtt/> by
+[the Pages workflow](./.github/workflows/pages.yml) when a change to it reaches `main`.
+
 Hexagonal architecture (ports and adapters). Conventions live in [AGENTS.md](./AGENTS.md).
 
 ```
@@ -240,7 +243,7 @@ src/
 └── bin.ts         # composition root
 web/               # React + Vite editor (built to dist/web/)
 vscode/            # VS Code extension
-docs/              # Static landing page, ready for GitHub Pages
+docs/              # Static landing page, published to GitHub Pages
 rest/              # REST Client .http scenarios
 ```
 
