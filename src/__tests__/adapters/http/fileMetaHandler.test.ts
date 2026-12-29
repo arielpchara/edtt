@@ -10,7 +10,7 @@ import { buildRuntime, buildTestConfig } from './testRuntime';
 let tmpDir: string;
 
 beforeEach(() => {
-  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-meta-test-'));
+  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-meta-test-'));
 });
 
 afterEach(() => {

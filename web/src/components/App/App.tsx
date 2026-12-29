@@ -49,7 +49,7 @@ export function App(): JSX.Element {
     const meta = (await metaRes.json()) as { filename: string };
     setFilename(meta.filename);
     setLanguage(detectLanguage(meta.filename));
-    document.title = `Reditor — ${meta.filename}`;
+    document.title = `edtt — ${meta.filename}`;
 
     const statusRes = await fetchWithAuth('/status');
     if (statusRes.status === 401) {

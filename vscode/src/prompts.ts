@@ -21,7 +21,7 @@ export const makeConfirmTarget =
       {
         modal: true,
         detail:
-          'Reditor will use your SSH keys and remember this server. Only continue if you know it.',
+          'edtt will use your SSH keys and remember this server. Only continue if you know it.',
       },
       'Connect',
     );
@@ -34,8 +34,8 @@ export const makeConfirmTarget =
 
 export const askOtp = async (): Promise<string | undefined> =>
   vscode.window.showInputBox({
-    title: 'Reditor',
-    prompt: 'One-time password printed by reditor serve',
+    title: 'edtt',
+    prompt: 'One-time password printed by edtt serve',
     password: true,
     ignoreFocusOut: true,
   });
@@ -43,7 +43,7 @@ export const askOtp = async (): Promise<string | undefined> =>
 /** Runs ssh in a terminal, where it can ask for a password or key passphrase. */
 const openTerminalTunnel = async (request: TunnelRequest): Promise<TunnelResult> => {
   const terminal = vscode.window.createTerminal({
-    name: `Reditor: ${request.target}`,
+    name: `edtt: ${request.target}`,
     shellPath: 'ssh',
     shellArgs: buildSshArgs(request),
     isTransient: true,

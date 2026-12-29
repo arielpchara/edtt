@@ -102,7 +102,7 @@ var buildOpenUrlCommand = (url, platform) => {
 };
 
 // src/core/vscode/link.ts
-var VSCODE_EXTENSION_ID = "arielpchara.reditor";
+var VSCODE_EXTENSION_ID = "arielpchara.edtt";
 var DEFAULT_SSH_PORT = 22;
 var LINK_TARGET = /^[A-Za-z0-9_.:][A-Za-z0-9_.:@-]*$/;
 var isLinkableTarget = (target) => LINK_TARGET.test(target);

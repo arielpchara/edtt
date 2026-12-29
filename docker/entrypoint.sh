@@ -8,7 +8,7 @@ if [ ! -f /etc/ssh/ssh_host_ed25519_key ]; then
 fi
 
 if [ ! -f /work/config.yaml ]; then
-  cp /opt/reditor/sample.yaml /work/config.yaml
+  cp /opt/edtt/sample.yaml /work/config.yaml
 fi
 
 mkdir -p /app/logs /work/.ssh /home/demo/.ssh

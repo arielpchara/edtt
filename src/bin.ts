@@ -24,7 +24,7 @@ const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 const runTunnel = async (parsed: ParsedTunnelCommand): Promise<void> => {
   const rawTarget = parsed.target?.trim();
   if (!rawTarget || !isValidTarget(rawTarget)) {
-    logger.error('Missing SSH target. Usage: reditor tunnel <user@host> [--port 8080]');
+    logger.error('Missing SSH target. Usage: edtt tunnel <user@host> [--port 8080]');
     process.exit(1);
   }
 
@@ -138,7 +138,7 @@ const runServe = async (parsed: ParsedServeCommand): Promise<void> => {
   const { opts, file: rawFile } = parsed;
 
   if (!rawFile) {
-    logger.error('Missing required file path. Usage: reditor serve <file>');
+    logger.error('Missing required file path. Usage: edtt serve <file>');
     process.exit(1);
   }
 
@@ -296,7 +296,7 @@ const runServe = async (parsed: ParsedServeCommand): Promise<void> => {
     process.stdout.write('\n');
   }
 
-  logger.info('Starting reditor server', {
+  logger.info('Starting edtt server', {
     host: config.host,
     port: config.port,
     useTls: config.useTls,

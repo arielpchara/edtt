@@ -1,7 +1,7 @@
 import { isValidPort } from '../tunnel';
 import { VscodeLink, VscodeLinkResult } from './types';
 
-export const VSCODE_EXTENSION_ID = 'arielpchara.reditor';
+export const VSCODE_EXTENSION_ID = 'arielpchara.edtt';
 
 const DEFAULT_SSH_PORT = 22;
 

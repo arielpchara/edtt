@@ -1,6 +1,6 @@
 {
-  "name": "reditor",
-  "displayName": "Reditor",
+  "name": "edtt",
+  "displayName": "edtt",
   "description": "Open a file from your server in VS Code and save it back over SSH.",
   "version": "0.1.0",
   "publisher": "arielpchara",
@@ -28,7 +28,7 @@
   ],
   "activationEvents": [
     "onUri",
-    "onFileSystem:reditor"
+    "onFileSystem:edtt"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -39,9 +39,9 @@
   "contributes": {
     "commands": [
       {
-        "command": "reditor.openLink",
+        "command": "edtt.openLink",
         "title": "Open Link…",
-        "category": "Reditor"
+        "category": "edtt"
       }
     ]
   },

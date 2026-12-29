@@ -6,7 +6,7 @@ export type Result<T> = { ok: true; value: T } | { ok: false; error: ClientError
 
 export type FileMeta = { path: string; size: number; mtimeMs: number };
 
-export type ReditorClient = {
+export type EdttClient = {
   securityEnabled: () => Promise<Result<boolean>>;
   exchangeOtp: (otp: string) => Promise<Result<string>>;
   meta: (token?: string) => Promise<Result<FileMeta>>;

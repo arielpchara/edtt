@@ -1,7 +1,7 @@
 export const MAX_OTP_ATTEMPTS = 3;
 
-const TOKEN_KEY = 'reditor_token';
-const EXPIRES_AT_KEY = 'reditor_token_expires_at';
+const TOKEN_KEY = 'edtt_token';
+const EXPIRES_AT_KEY = 'edtt_token_expires_at';
 
 export type OtpExchangeResult =
   | { ok: true; token: string; expiresIn: number }

@@ -10,16 +10,16 @@ export const openLink = async (
 ): Promise<vscode.Uri | undefined> => {
   const parsed = parseLinkQuery(query);
   if (!parsed.ok) {
-    void vscode.window.showErrorMessage(`Reditor: ${parsed.error}`);
+    void vscode.window.showErrorMessage(`edtt: ${parsed.error}`);
     return undefined;
   }
   const { link } = parsed;
   const meta = await vscode.window.withProgress(
-    { location: vscode.ProgressLocation.Notification, title: 'Reditor: opening file…' },
+    { location: vscode.ProgressLocation.Notification, title: 'edtt: opening file…' },
     () => sessions.run(link, (client, token) => client.meta(token)),
   );
   if (!meta.ok) {
-    void vscode.window.showErrorMessage(`Reditor: ${meta.error.message}`);
+    void vscode.window.showErrorMessage(`edtt: ${meta.error.message}`);
     return undefined;
   }
   const uri = vscode.Uri.from(buildDocumentUri(link, meta.value.path));
@@ -28,7 +28,7 @@ export const openLink = async (
     return uri;
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
-    void vscode.window.showErrorMessage(`Reditor: ${message}`);
+    void vscode.window.showErrorMessage(`edtt: ${message}`);
     return undefined;
   }
 };
@@ -36,8 +36,8 @@ export const openLink = async (
 /** Accepts a whole vscode:// link, for terminals that do not make it clickable. */
 export const askForLink = async (sessions: Sessions): Promise<vscode.Uri | undefined> => {
   const input = await vscode.window.showInputBox({
-    title: 'Reditor: Open Link',
-    prompt: 'Paste the vscode:// link printed by reditor serve',
+    title: 'edtt: Open Link',
+    prompt: 'Paste the vscode:// link printed by edtt serve',
     ignoreFocusOut: true,
   });
   if (input === undefined) {

@@ -1,6 +1,6 @@
 import { VscodeLink } from '../../../src/core/vscode';
 import { createSessions, SessionDeps } from '../sessions';
-import { ReditorClient, Tunnel } from '../types';
+import { EdttClient, Tunnel } from '../types';
 
 const link: VscodeLink = {
   kind: 'ssh',
@@ -12,7 +12,7 @@ const link: VscodeLink = {
 
 const meta = { path: '/a', size: 1, mtimeMs: 1 };
 
-const buildClient = (validToken?: string): ReditorClient => ({
+const buildClient = (validToken?: string): EdttClient => ({
   securityEnabled: async () => ({ ok: true, value: validToken !== undefined }),
   exchangeOtp: jest.fn(async () => ({ ok: true as const, value: validToken ?? '' })),
   meta: async (token) =>
@@ -37,7 +37,7 @@ const setup = (overrides: Partial<SessionDeps> = {}, client = buildClient()) => 
   return { deps, close, exits, client, sessions: createSessions(deps) };
 };
 
-const readMeta = (client: ReditorClient, token?: string) => client.meta(token);
+const readMeta = (client: EdttClient, token?: string) => client.meta(token);
 
 describe('createSessions', () => {
   it('shares one tunnel between concurrent and later operations', async () => {

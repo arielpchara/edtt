@@ -47,7 +47,7 @@ describe('OtpDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: /submit/i }));
 
     await waitFor(() => expect(onSuccess).toHaveBeenCalledOnce());
-    expect(sessionStorage.getItem('reditor_token')).toBe('good-token');
+    expect(sessionStorage.getItem('edtt_token')).toBe('good-token');
   });
 
   it('shows error message on wrong OTP', async () => {

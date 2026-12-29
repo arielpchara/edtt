@@ -1,7 +1,7 @@
 import type * as vscode from 'vscode';
 import { createFileSystemProvider } from '../fileSystemProvider';
 import { Sessions } from '../sessions';
-import { ReditorClient } from '../types';
+import { EdttClient } from '../types';
 
 jest.mock(
   'vscode',
@@ -30,7 +30,7 @@ const uri = (path: string, query = 'target=demo@box&port=3000'): vscode.Uri =>
 
 const setup = (served = { path: '/etc/app.conf', size: 3, mtimeMs: 42 }) => {
   const write = jest.fn(async () => ({ ok: true as const, value: undefined }));
-  const client: ReditorClient = {
+  const client: EdttClient = {
     securityEnabled: async () => ({ ok: true, value: false }),
     exchangeOtp: async () => ({ ok: true, value: '' }),
     meta: async () => ({ ok: true, value: served }),

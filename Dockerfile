@@ -20,7 +20,7 @@ RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
 COPY docker/sshd_config /etc/ssh/sshd_config
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
-COPY docker/sample.yaml /opt/reditor/sample.yaml
+COPY docker/sample.yaml /opt/edtt/sample.yaml
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 VOLUME /work

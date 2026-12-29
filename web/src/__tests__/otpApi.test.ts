@@ -126,7 +126,7 @@ describe('session token storage', () => {
     storeSessionToken('abc', 300);
     vi.setSystemTime(new Date('2026-01-01T00:06:00Z'));
     expect(getSessionToken()).toBeNull();
-    expect(sessionStorage.getItem('reditor_token')).toBeNull();
+    expect(sessionStorage.getItem('edtt_token')).toBeNull();
   });
 
   it('clearSessionToken removes the token', () => {

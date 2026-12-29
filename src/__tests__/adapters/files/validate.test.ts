@@ -8,7 +8,7 @@ describe('validateFile', () => {
   let tmpDir: string;
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-validate-test-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-validate-test-'));
   });
 
   afterEach(() => {

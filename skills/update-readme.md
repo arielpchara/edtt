@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Maintain `README.md` as the **product** page for Reditor — the human-facing, open-source landing doc.
+Maintain `README.md` as the **product** page for edtt — the human-facing, open-source landing doc.
 Every time you add a feature, change a domain, add a command, or modify a configuration option — **rewrite the relevant README sections** before considering the task done.
 
 The README is a landing page, not a spec. Hero and quick start come first. API, config, and architecture stay compact.
@@ -43,8 +43,8 @@ Before writing, read the following sources to understand the current state of th
 
 ### Step 2 — Keep the product voice
 
-- Display name is **Reditor**. The npm package is `edtt`; the installed commands are `edtt` and `reditor`.
-- Heading is `# Reditor` (capital R). Commands stay `npx edtt …`.
+- Display name is **edtt** (Editor Tunnel). The npm package and the installed command are `edtt`.
+- Heading is `# edtt` (lowercase). Commands stay `npx edtt …`.
 - Write in plain English. Short sentences. No jargon unless the CLI already uses it.
 - Do **not** invent capabilities that don't exist in code.
 - Do **not** document `--force-otp` (test-only).
@@ -71,17 +71,17 @@ Apply the template below. Replace **only** the sections that changed. Do not res
 Use this exact structure. Do not add or remove top-level sections unless the product scope changes.
 
 ```markdown
-# Reditor
+# edtt
 
 \`\`\`
- ____          _ _ _
-|  _ \ ___  __| (_) |_ ___  _ __
-| |_) / _ \/ _` | | __/ _ \| '__|
-|  _ <  __/ (_| | | || (_) | |
-|_| \_\___|\__,_|_|\__\___/|_|
+          _ _   _
+  ___  __| | |_| |_
+ / _ \/ _` | __| __|
+|  __/ (_| | |_| |_
+ \___|\__,_|\__|\__|
 \`\`\`
 
-**Edit files from your server in the browser.**
+**Editor Tunnel: edit files from your server in the browser.**
 
 <!-- badges -->
 

@@ -7,7 +7,7 @@ describe('readFileMeta', () => {
   let tmpDir: string;
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-meta-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-meta-'));
   });
 
   afterEach(() => {

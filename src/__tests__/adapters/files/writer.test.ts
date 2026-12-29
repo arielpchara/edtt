@@ -7,7 +7,7 @@ import { MAX_FILE_SIZE_BYTES } from '../../../core/files';
 let tmpDir: string;
 
 beforeEach(() => {
-  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-write-test-'));
+  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-write-test-'));
 });
 
 afterEach(() => {

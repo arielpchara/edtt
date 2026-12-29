@@ -20,7 +20,7 @@ describe('saveKeyPair / loadKeyPair', () => {
   let tmpDir: string;
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-keys-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-keys-'));
   });
 
   afterEach(() => {
@@ -49,7 +49,7 @@ describe('loadOrGenerateKeyPair', () => {
   let tmpDir: string;
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-keys-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-keys-'));
   });
 
   afterEach(() => {

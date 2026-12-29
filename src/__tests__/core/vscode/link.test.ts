@@ -17,7 +17,7 @@ const ssh: VscodeLink = {
 describe('buildVscodeLink', () => {
   it('includes the SSH target and ports', () => {
     expect(buildVscodeLink(ssh)).toBe(
-      'vscode://arielpchara.reditor/open?target=demo@10.0.0.5&sshPort=2222&port=3000',
+      'vscode://arielpchara.edtt/open?target=demo@10.0.0.5&sshPort=2222&port=3000',
     );
   });
 
@@ -27,7 +27,7 @@ describe('buildVscodeLink', () => {
 
   it('builds a link to a local port', () => {
     expect(buildVscodeLink({ kind: 'local', port: 8080, useTls: true })).toBe(
-      'vscode://arielpchara.reditor/open?port=8080&https=1',
+      'vscode://arielpchara.edtt/open?port=8080&https=1',
     );
   });
 });

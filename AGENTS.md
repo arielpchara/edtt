@@ -22,18 +22,18 @@ Reusable agent skills live in `skills/`. Each skill is a self-contained instruct
 
 ## Project Overview
 
-**reditor** — edit files from your server in the browser.
+**edtt** (Editor Tunnel) — edit files from your server in the browser.
 
 A Node.js CLI tool that spins up a local HTTP server and exposes a browser-based file editor. Run `npx edtt serve <file>` on the server and `npx edtt tunnel <user@host> --port=8080` on your laptop, then edit from the browser. OTP and HTTPS are off by default; pass `--enable-security` / `--https` to require them.
 
 ### Scenarios
 
-A DevOps engineer needs to edit a complex config file. The shell editor is painful. reditor provides a web UI, safely, on the local network.
+A DevOps engineer needs to edit a complex config file. The shell editor is painful. edtt provides a web UI, safely, on the local network.
 
 - is a CLI program
 - runs using npx
 - runs without cloning and building the code
-- is published in the npm registry as `edtt` (installed commands: `edtt` and `reditor`)
+- is published in the npm registry as `edtt` (installed command: `edtt`)
 - `npx edtt serve <file> [options]`
 - `npx edtt tunnel <user@host> [--port 8080]` — recommended way to reach a remote serve
 - when installed should not require internet, only local network
@@ -85,7 +85,7 @@ HTTP handlers must not import `adapters/logger`, `adapters/files`, or `adapters/
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start HTTP server with live reload (`--create .reditor/dev.txt`) |
+| `npm run dev` | Start HTTP server with live reload (`--create .edtt/dev.txt`) |
 | `npm run build` | Bundle CLI with esbuild → `dist/` |
 | `npm run build:web` | Build the React UI → `dist/web/` |
 | `npm run build:all` | Backend + web production build |

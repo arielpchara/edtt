@@ -7,7 +7,7 @@ const LOG_DIR = path.resolve(process.cwd(), 'logs');
 fs.mkdirSync(LOG_DIR, { recursive: true });
 
 const LOG_FILE_ID = new Date().toISOString().replace(/[:.]/g, '-');
-export const logFilePath = path.join(LOG_DIR, `reditor-${LOG_FILE_ID}.log`);
+export const logFilePath = path.join(LOG_DIR, `edtt-${LOG_FILE_ID}.log`);
 
 const consoleFormat = winston.format.combine(
   winston.format.colorize(),

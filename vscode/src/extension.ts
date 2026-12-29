@@ -26,6 +26,6 @@ export const activate = (context: vscode.ExtensionContext): void => {
         }
       },
     }),
-    vscode.commands.registerCommand('reditor.openLink', () => askForLink(sessions)),
+    vscode.commands.registerCommand('edtt.openLink', () => askForLink(sessions)),
   );
 };

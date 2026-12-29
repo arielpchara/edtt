@@ -91,7 +91,7 @@ describe('App', () => {
 
     render(<App />);
     await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument());
-    expect(sessionStorage.getItem('reditor_token')).toBeNull();
+    expect(sessionStorage.getItem('edtt_token')).toBeNull();
   });
 
   it('saves editor content with PUT /file', async () => {

@@ -7,24 +7,24 @@ import { createApp } from '../../../src/adapters/http';
 import { buildRuntime, buildTestConfig } from '../../../src/__tests__/adapters/http/testRuntime';
 import { AppConfig } from '../../../src/config/types';
 import { createClient } from '../client';
-import { ReditorClient } from '../types';
+import { EdttClient } from '../types';
 
 let tmpDir: string;
 let file: string;
 let server: http.Server | undefined;
 
-const listen = async (handler: http.RequestListener): Promise<ReditorClient> => {
+const listen = async (handler: http.RequestListener): Promise<EdttClient> => {
   const created = http.createServer(handler);
   server = created;
   await new Promise<void>((resolve) => created.listen(0, 'localhost', resolve));
   return createClient((created.address() as AddressInfo).port, false);
 };
 
-const serve = (overrides: Partial<AppConfig> = {}): Promise<ReditorClient> =>
+const serve = (overrides: Partial<AppConfig> = {}): Promise<EdttClient> =>
   listen(createApp(buildRuntime(buildTestConfig({ file, ...overrides }))));
 
 beforeEach(() => {
-  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-vscode-'));
+  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-vscode-'));
   file = path.join(tmpDir, 'app.yaml');
   fs.writeFileSync(file, 'olá: 1\n');
 });
@@ -87,7 +87,7 @@ describe('createClient', () => {
     const client = await listen((_req, res) => res.end('{"filename":"a","size":1}'));
     expect(await client.meta()).toMatchObject({
       ok: false,
-      error: { message: expect.stringContaining('older Reditor') },
+      error: { message: expect.stringContaining('older edtt') },
     });
   });
 

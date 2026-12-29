@@ -7,7 +7,7 @@ describe('createFile', () => {
   let tmpDir: string;
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-creator-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-creator-'));
   });
 
   afterEach(() => {

@@ -10,7 +10,7 @@ describe('createApp', () => {
   let filePath: string;
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-app-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-app-'));
     filePath = path.join(tmpDir, 'edit.txt');
     fs.writeFileSync(filePath, 'hello');
   });

@@ -57,7 +57,7 @@ const TUNNEL_DEFAULTS: TunnelOptions = {
 export const buildProgram = (version?: string): Command => {
   const program = new Command();
 
-  program.name('reditor').description('Edit files from your server in the browser.');
+  program.name('edtt').description('Edit files from your server in the browser.');
 
   if (version !== undefined) {
     program.version(version);
@@ -89,10 +89,10 @@ export const buildProgram = (version?: string): Command => {
 
   program
     .command('tunnel')
-    .description('Open an SSH tunnel from this machine to a remote reditor serve')
+    .description('Open an SSH tunnel from this machine to a remote edtt serve')
     .argument('[target]', 'SSH target (user@host or an SSH config Host)')
     .option('-p, --port <port>', 'Local port to listen on', '8080')
-    .option('--remote-port <port>', 'Remote reditor serve port', '3000')
+    .option('--remote-port <port>', 'Remote edtt serve port', '3000')
     .option('--ssh-port <port>', 'SSH port on the target host')
     .option('-i, --identity <file>', 'SSH private key')
     .option('--https', 'Remote serve uses HTTPS (off by default)', false)

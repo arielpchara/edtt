@@ -1,6 +1,6 @@
-# 🔁 I Rebuilt REDITOR from Scratch in Under 24 Hours — with AI
+# 🔁 I Rebuilt EDTT from Scratch in Under 24 Hours — with AI
 
-A few months ago, I shared **REDITOR** here — an idea for a CLI tool to edit server files from the browser.
+A few months ago, I shared **EDTT** here — an idea for a CLI tool to edit server files from the browser.
 👉 [Original post](https://www.linkedin.com/feed/update/urn:li:activity:7437949769785729024/)
 
 Back then, it was more concept than product. This time, I rebuilt everything from scratch — and in **under 24 hours** I have a functional, published program that anyone can test with a single command.
@@ -72,7 +72,7 @@ The lesson: **AI is a tool, not autopilot**. The outcome depends directly on the
 
 ---
 
-## 🚀 What REDITOR Does Today
+## 🚀 What EDTT Does Today
 
 - **Browser editor** with automatic syntax highlighting (via `prism-code-editor`)
 - **Secure by default** — OTP displayed in terminal + JWT RS256
@@ -90,18 +90,18 @@ No installation needed. Just Node.js ≥ 18:
 
 ```bash
 # Edit an existing file
-npx github:arielpchara/reditor-refactored serve ./any-file.txt
+npx github:arielpchara/edtt serve ./any-file.txt
 
 # Create a new file
-npx github:arielpchara/reditor-refactored serve ./new.yaml --create
+npx github:arielpchara/edtt serve ./new.yaml --create
 
 # With a custom port
-npx github:arielpchara/reditor-refactored serve ./config.json --port 8080
+npx github:arielpchara/edtt serve ./config.json --port 8080
 ```
 
 The OTP appears in the terminal. Paste it in the browser. Done.
 
-📦 Repository: [github.com/arielpchara/reditor-refactored](https://github.com/arielpchara/reditor-refactored)
+📦 Repository: [github.com/arielpchara/edtt](https://github.com/arielpchara/edtt)
 
 ---
 

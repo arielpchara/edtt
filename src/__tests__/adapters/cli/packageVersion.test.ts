@@ -8,7 +8,7 @@ describe('readPackageVersion', () => {
   let file: string;
 
   beforeEach(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reditor-version-'));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'edtt-version-'));
     file = path.join(dir, 'package.json');
   });
 
@@ -22,7 +22,7 @@ describe('readPackageVersion', () => {
   });
 
   it('throws when the version field is missing', () => {
-    fs.writeFileSync(file, JSON.stringify({ name: 'reditor' }));
+    fs.writeFileSync(file, JSON.stringify({ name: 'edtt' }));
     expect(() => readPackageVersion(file)).toThrow('No version found');
   });
 

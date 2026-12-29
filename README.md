@@ -1,14 +1,14 @@
-# Reditor
+# edtt
 
 ```
- ____          _ _ _
-|  _ \ ___  __| (_) |_ ___  _ __
-| |_) / _ \/ _` | | __/ _ \| '__|
-|  _ <  __/ (_| | | || (_) | |
-|_| \_\___|\__,_|_|\__\___/|_|
+          _ _   _
+  ___  __| | |_| |_
+ / _ \/ _` | __| __|
+|  __/ (_| | |_| |_
+ \___|\__,_|\__|\__|
 ```
 
-**Edit files from your server in the browser.**
+**Editor Tunnel: edit files from your server in the browser.**
 
 [![npx](https://img.shields.io/badge/npx-edtt-ff2d55?style=flat-square)](https://www.npmjs.com/package/edtt)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square)](https://nodejs.org)
@@ -32,7 +32,7 @@ $ npx edtt tunnel user@that-server --port=8080
       http://localhost:8080  →  user@that-server:3000
      Leave this running. Restart serve on the server without resetting the tunnel.
      The editor opens in your browser when the tunnel is up.
-     VS Code: vscode://arielpchara.reditor/open?port=8080
+     VS Code: vscode://arielpchara.edtt/open?port=8080
 ```
 
 The editor opens in your browser when the tunnel is up. Edit. Hit **⌘S** / **Ctrl+S**.
@@ -41,7 +41,7 @@ The editor opens in your browser when the tunnel is up. Edit. Hit **⌘S** / **C
 
 ## Why
 
-Editing a config on a remote machine should not mean wrestling a shell editor over SSH. Reditor starts a localhost editor on the server; from your laptop you open an SSH tunnel and edit in the browser. Aimed at DevOps engineers and anyone who needs to change a file on a box without cloning a repo or installing an IDE.
+Editing a config on a remote machine should not mean wrestling a shell editor over SSH. edtt starts a localhost editor on the server; from your laptop you open an SSH tunnel and edit in the browser. Aimed at DevOps engineers and anyone who needs to change a file on a box without cloning a repo or installing an IDE.
 
 SSH is the lock. Zero install. Keep `serve` bound to localhost — the tunnel is the recommended way in. OTP is opt-in.
 
@@ -77,14 +77,14 @@ npx edtt tunnel user@that-server --port=8080 --remote-port 4000
 
 ### Open in VS Code
 
-With the [VS Code extension](./vscode/README.md) on your laptop you can skip `reditor tunnel`. SSH into the server and run `serve`; it prints a link:
+With the [VS Code extension](./vscode/README.md) on your laptop you can skip `edtt tunnel`. SSH into the server and run `serve`; it prints a link:
 
 ```text
   Open in VS Code
-     vscode://arielpchara.reditor/open?target=user@that-server&port=3000
+     vscode://arielpchara.edtt/open?target=user@that-server&port=3000
 ```
 
-Click it, or run **Reditor: Open Link…** in VS Code and paste it. The extension opens the SSH tunnel, and the file opens in a normal tab. **⌘S** / **Ctrl+S** saves it on the server.
+Click it, or run **edtt: Open Link…** in VS Code and paste it. The extension opens the SSH tunnel, and the file opens in a normal tab. **⌘S** / **Ctrl+S** saves it on the server.
 
 The link uses the address you connected to. If your laptop reaches the server another way (NAT, jump host, SSH alias), or you ran `serve` with `sudo`, pass it yourself:
 
@@ -97,12 +97,12 @@ The extension is not on the Marketplace yet. Build and install it from a clone:
 ```bash
 npm install && npm install --prefix vscode
 npm run package:vscode
-code --install-extension vscode/reditor-0.1.0.vsix
+code --install-extension vscode/edtt-0.1.0.vsix
 ```
 
 ### Docker demo
 
-`serve` binds **127.0.0.1 inside the container**. HTTP is not published — not on `0.0.0.0`, not on the host. The only way in is SSH on `127.0.0.1:2222`, then `reditor tunnel`.
+`serve` binds **127.0.0.1 inside the container**. HTTP is not published — not on `0.0.0.0`, not on the host. The only way in is SSH on `127.0.0.1:2222`, then `edtt tunnel`.
 
 ```bash
 docker compose up --build
@@ -126,14 +126,14 @@ The compose entrypoint writes `demo/.ssh/id_ed25519` on first boot. Open `http:/
 - **HTTPS (opt-in)** — `--https` generates a self-signed cert (or bring your own)
 - **OTP + JWT (opt-in)** — `--enable-security` prints a 6-digit code; RS256 token in the browser
 - **3-strike lockout** — with OTP on, three bad attempts and the process exits
-- **SSH tunnel** — `reditor tunnel --port=8080` on your laptop; stays up when you stop and restart `serve`; opens the editor in your browser when the tunnel is up
+- **SSH tunnel** — `edtt tunnel --port=8080` on your laptop; stays up when you stop and restart `serve`; opens the editor in your browser when the tunnel is up
 - **Fail-fast validation** — refuses directories, binary files, and anything over 512 KB
 - **Zero install** — `npx edtt serve <file>` / `npx edtt tunnel <target>`
 
 ## CLI
 
-The npm package is `edtt`; the older `reditor` package is no longer maintained. Installed globally
-(`npm install -g edtt`), the command is `edtt` or `reditor`. Add `--version` to print the installed version or
+The npm package is `edtt`. Installed globally
+(`npm install -g edtt`), the command is `edtt`. Add `--version` to print the installed version or
 `--help` to list the commands.
 
 ### `serve` — run on the server
@@ -154,7 +154,7 @@ npx edtt serve <file> [options]
 | `--ssh-target <target>` | detected | SSH target in the VS Code link |
 | `--ssh-port <port>` | detected | SSH port in the VS Code link |
 
-If `<file>` is missing, a directory, too large, or binary, Reditor prints an error and exits before opening a port.
+If `<file>` is missing, a directory, too large, or binary, edtt prints an error and exits before opening a port.
 
 If the file does not exist and you omit `--create`, you get a confirmation prompt.
 

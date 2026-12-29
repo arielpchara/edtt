@@ -41,7 +41,7 @@ describe('openTunnel', () => {
   });
 
   it('fails when ssh is not installed', async () => {
-    const spawnFn: SpawnSsh = () => spawn('reditor-no-such-command');
+    const spawnFn: SpawnSsh = () => spawn('edtt-no-such-command');
     const result = await openTunnel(await request(), { spawnFn });
     expect(result).toMatchObject({ ok: false, error: expect.stringContaining('ENOENT') });
   });

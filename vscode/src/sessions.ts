@@ -1,24 +1,24 @@
 import { buildLinkQuery, VscodeLink } from '../../src/core/vscode';
-import { ClientError, ReditorClient, Result, TunnelResult } from './types';
+import { ClientError, EdttClient, Result, TunnelResult } from './types';
 
 export type SshLink = Extract<VscodeLink, { kind: 'ssh' }>;
 
 export type SessionDeps = {
-  createClient: (port: number, useTls: boolean) => ReditorClient;
+  createClient: (port: number, useTls: boolean) => EdttClient;
   /** Asks the user before the first connection to a target. */
   confirmTarget: (link: SshLink) => Promise<boolean>;
   openTunnel: (link: SshLink) => Promise<TunnelResult>;
   askOtp: () => Promise<string | undefined>;
 };
 
-export type Operation<T> = (client: ReditorClient, token?: string) => Promise<Result<T>>;
+export type Operation<T> = (client: EdttClient, token?: string) => Promise<Result<T>>;
 
 export type Sessions = {
   run: <T>(link: VscodeLink, operation: Operation<T>) => Promise<Result<T>>;
   dispose: () => void;
 };
 
-type Session = { client: ReditorClient; token: string | undefined; close: () => void };
+type Session = { client: EdttClient; token: string | undefined; close: () => void };
 
 const unreachable = (message: string): { ok: false; error: ClientError } => ({
   ok: false,
@@ -77,7 +77,7 @@ export const createSessions = (deps: SessionDeps): Sessions => {
       return security;
     }
     if (!security.value) {
-      return { ok: false, error: { kind: 'REJECTED', message: 'Reditor refused the request' } };
+      return { ok: false, error: { kind: 'REJECTED', message: 'edtt refused the request' } };
     }
     const otp = await deps.askOtp();
     if (otp === undefined) {

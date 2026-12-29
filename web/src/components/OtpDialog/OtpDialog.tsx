@@ -70,7 +70,7 @@ export function OtpDialog({ onSuccess, fetchFn = fetch }: OtpDialogProps): JSX.E
           aria-labelledby="otp-fatal-title"
         >
           <p className="otp__fatal-title" id="otp-fatal-title">
-            reditor — session terminated
+            edtt — session terminated
           </p>
           <p className="otp__fatal-message">
             Too many failed attempts.

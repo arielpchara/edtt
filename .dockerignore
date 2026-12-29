@@ -6,7 +6,7 @@ coverage
 logs
 demo
 dist
-.reditor
+.edtt
 *.log
 vscode/dist
 vscode/node_modules

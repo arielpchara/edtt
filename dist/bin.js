@@ -48,7 +48,7 @@ var TUNNEL_DEFAULTS = {
 };
 var buildProgram = (version) => {
   const program = new import_commander.Command();
-  program.name("reditor").description("Edit files from your server in the browser.");
+  program.name("edtt").description("Edit files from your server in the browser.");
   if (version !== void 0) {
     program.version(version);
   }
@@ -61,7 +61,7 @@ var buildProgram = (version) => {
     "SSH target for the VS Code link, as your laptop reaches this machine (default: detected)"
   ).option("--ssh-port <port>", "SSH port for the VS Code link (default: detected)").action(() => {
   });
-  program.command("tunnel").description("Open an SSH tunnel from this machine to a remote reditor serve").argument("[target]", "SSH target (user@host or an SSH config Host)").option("-p, --port <port>", "Local port to listen on", "8080").option("--remote-port <port>", "Remote reditor serve port", "3000").option("--ssh-port <port>", "SSH port on the target host").option("-i, --identity <file>", "SSH private key").option("--https", "Remote serve uses HTTPS (off by default)", false).action(() => {
+  program.command("tunnel").description("Open an SSH tunnel from this machine to a remote edtt serve").argument("[target]", "SSH target (user@host or an SSH config Host)").option("-p, --port <port>", "Local port to listen on", "8080").option("--remote-port <port>", "Remote edtt serve port", "3000").option("--ssh-port <port>", "SSH port on the target host").option("-i, --identity <file>", "SSH private key").option("--https", "Remote serve uses HTTPS (off by default)", false).action(() => {
   });
   return program;
 };
@@ -570,7 +570,7 @@ var import_winston = __toESM(require("winston"));
 var LOG_DIR = import_path5.default.resolve(process.cwd(), "logs");
 import_fs3.default.mkdirSync(LOG_DIR, { recursive: true });
 var LOG_FILE_ID = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-");
-var logFilePath = import_path5.default.join(LOG_DIR, `reditor-${LOG_FILE_ID}.log`);
+var logFilePath = import_path5.default.join(LOG_DIR, `edtt-${LOG_FILE_ID}.log`);
 var consoleFormat = import_winston.default.format.combine(
   import_winston.default.format.colorize(),
   import_winston.default.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
@@ -801,7 +801,7 @@ var errorMessage4 = (e) => e instanceof Error ? e.message : String(e);
 var createToken = (privateKey, ttlSeconds) => {
   const now = Math.floor(Date.now() / 1e3);
   const payload = {
-    sub: "reditor",
+    sub: "edtt",
     iat: now,
     exp: now + ttlSeconds
   };
@@ -983,7 +983,7 @@ var probeHealth = (url) => new Promise((resolve) => {
 });
 
 // src/core/vscode/link.ts
-var VSCODE_EXTENSION_ID = "arielpchara.reditor";
+var VSCODE_EXTENSION_ID = "arielpchara.edtt";
 var DEFAULT_SSH_PORT = 22;
 var LINK_TARGET = /^[A-Za-z0-9_.:][A-Za-z0-9_.:@-]*$/;
 var isLinkableTarget = (target) => LINK_TARGET.test(target);
@@ -1028,7 +1028,7 @@ var LOOPBACK_HOSTS = /* @__PURE__ */ new Set(["localhost", "127.0.0.1", "::1"]);
 var runTunnel = async (parsed) => {
   const rawTarget = parsed.target?.trim();
   if (!rawTarget || !isValidTarget(rawTarget)) {
-    logger.error("Missing SSH target. Usage: reditor tunnel <user@host> [--port 8080]");
+    logger.error("Missing SSH target. Usage: edtt tunnel <user@host> [--port 8080]");
     process.exit(1);
   }
   const localPort = Number(parsed.opts.port);
@@ -1130,7 +1130,7 @@ var runTunnel = async (parsed) => {
 var runServe = async (parsed) => {
   const { opts, file: rawFile } = parsed;
   if (!rawFile) {
-    logger.error("Missing required file path. Usage: reditor serve <file>");
+    logger.error("Missing required file path. Usage: edtt serve <file>");
     process.exit(1);
   }
   const files = createFileStore();
@@ -1278,7 +1278,7 @@ var runServe = async (parsed) => {
     }
     process.stdout.write("\n");
   }
-  logger.info("Starting reditor server", {
+  logger.info("Starting edtt server", {
     host: config.host,
     port: config.port,
     useTls: config.useTls,

@@ -7,8 +7,7 @@
     "dist"
   ],
   "bin": {
-    "edtt": "dist/bin.js",
-    "reditor": "dist/bin.js"
+    "edtt": "dist/bin.js"
   },
   "scripts": {
     "dev": "nodemon",

@@ -12,7 +12,7 @@ const link: VscodeLink = {
 describe('buildDocumentUri', () => {
   it('shows the host and keeps the link in the query', () => {
     expect(buildDocumentUri(link, '/etc/app.conf')).toEqual({
-      scheme: 'reditor',
+      scheme: 'edtt',
       authority: '10.0.0.5',
       path: '/etc/app.conf',
       query: 'target=demo@10.0.0.5&sshPort=2222&port=3000',

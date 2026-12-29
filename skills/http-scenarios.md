@@ -49,7 +49,7 @@ Determine which handler file owns the new/changed endpoint:
 Every `.http` file must start with:
 
 ```http
-# <group name> — reditor HTTP scenarios
+# <group name> — edtt HTTP scenarios
 # Base URL: update @host and @port to match your running server
 # Use the REST Client VS Code extension to run these requests.
 

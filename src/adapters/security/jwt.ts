@@ -6,7 +6,7 @@ const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : S
 export const createToken = (privateKey: string, ttlSeconds: number): string => {
   const now = Math.floor(Date.now() / 1000);
   const payload: JwtPayload = {
-    sub: 'reditor',
+    sub: 'edtt',
     iat: now,
     exp: now + ttlSeconds,
   };

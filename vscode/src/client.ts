@@ -1,6 +1,6 @@
 import http from 'http';
 import https from 'https';
-import { ClientError, FileMeta, ReditorClient, Result } from './types';
+import { ClientError, FileMeta, EdttClient, Result } from './types';
 
 const REQUEST_TIMEOUT_MS = 10_000;
 
@@ -45,7 +45,7 @@ const send = (
       },
     };
     const unreachable = (err: Error): void =>
-      resolve(fail('UNREACHABLE', `Reditor is not answering (${err.message}). Is serve running?`));
+      resolve(fail('UNREACHABLE', `edtt is not answering (${err.message}). Is serve running?`));
 
     const req = (useTls ? https : http).request(options, (res) => {
       const chunks: Buffer[] = [];
@@ -62,7 +62,7 @@ const send = (
 
 const errorFromReply = ({ status, body }: Reply): { ok: false; error: ClientError } => {
   const { error } = parseJson(body);
-  const message = typeof error === 'string' ? error : `Reditor answered with HTTP ${status}`;
+  const message = typeof error === 'string' ? error : `edtt answered with HTTP ${status}`;
   if (status === 401) {
     return fail('UNAUTHORIZED', message);
   }
@@ -72,12 +72,12 @@ const errorFromReply = ({ status, body }: Reply): { ok: false; error: ClientErro
 const parseMeta = (body: Buffer): Result<FileMeta> => {
   const { path, size, mtimeMs } = parseJson(body);
   if (typeof path !== 'string' || typeof size !== 'number' || typeof mtimeMs !== 'number') {
-    return fail('REJECTED', 'The server runs an older Reditor. Update it and start serve again.');
+    return fail('REJECTED', 'The server runs an older edtt. Update it and start serve again.');
   }
   return { ok: true, value: { path, size, mtimeMs } };
 };
 
-export const createClient = (port: number, useTls: boolean): ReditorClient => {
+export const createClient = (port: number, useTls: boolean): EdttClient => {
   const request = async <T>(
     path: string,
     options: RequestOptions,
@@ -97,14 +97,14 @@ export const createClient = (port: number, useTls: boolean): ReditorClient => {
         const { securityEnabled } = parseJson(body);
         return typeof securityEnabled === 'boolean'
           ? { ok: true, value: securityEnabled }
-          : fail('REJECTED', `Port ${port} is not a Reditor server`);
+          : fail('REJECTED', `Port ${port} is not a edtt server`);
       }),
     exchangeOtp: (otp) =>
       request('/auth/exchange-token', { method: 'POST', json: { otp } }, (body) => {
         const { token } = parseJson(body);
         return typeof token === 'string'
           ? { ok: true, value: token }
-          : fail('REJECTED', 'Reditor did not return a token');
+          : fail('REJECTED', 'edtt did not return a token');
       }),
     meta: (token) => request('/file-meta', { token }, parseMeta),
     read: (token) => request('/file', { token }, (body) => ({ ok: true, value: body })),

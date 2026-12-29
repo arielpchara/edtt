@@ -17,7 +17,7 @@ const toFileSystemError = (error: ClientError, uri: vscode.Uri): vscode.FileSyst
 };
 
 const readOnlyTree = (): never => {
-  throw vscode.FileSystemError.NoPermissions('Reditor serves a single file');
+  throw vscode.FileSystemError.NoPermissions('edtt serves a single file');
 };
 
 export const createFileSystemProvider = (sessions: Sessions): vscode.FileSystemProvider => {
@@ -46,9 +46,7 @@ export const createFileSystemProvider = (sessions: Sessions): vscode.FileSystemP
   const assertServed = async (uri: vscode.Uri): Promise<void> => {
     const meta = await fetchMeta(uri);
     if (toUriPath(meta.path) !== uri.path) {
-      throw vscode.FileSystemError.Unavailable(
-        `Reditor is now serving ${meta.path}, not ${uri.path}`,
-      );
+      throw vscode.FileSystemError.Unavailable(`edtt is now serving ${meta.path}, not ${uri.path}`);
     }
   };
 
@@ -75,7 +73,7 @@ export const createFileSystemProvider = (sessions: Sessions): vscode.FileSystemP
       try {
         text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(content);
       } catch {
-        throw vscode.FileSystemError.Unavailable('Reditor can only save UTF-8 text');
+        throw vscode.FileSystemError.Unavailable('edtt can only save UTF-8 text');
       }
       await assertServed(uri);
       unwrap(await sessions.run(linkOf(uri), (client, token) => client.write(text, token)), uri);

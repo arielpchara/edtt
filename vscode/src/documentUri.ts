@@ -1,6 +1,6 @@
 import { buildLinkQuery, VscodeLink } from '../../src/core/vscode';
 
-export const SCHEME = 'reditor';
+export const SCHEME = 'edtt';
 
 export type UriParts = { scheme: string; authority: string; path: string; query: string };
 

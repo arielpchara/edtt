@@ -1,4 +1,4 @@
-/** Where the extension finds a running `reditor serve`. */
+/** Where the extension finds a running `edtt serve`. */
 export type VscodeLink =
   | {
       kind: 'ssh';
