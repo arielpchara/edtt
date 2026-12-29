@@ -206,6 +206,7 @@ src/
 ├── config/        # AppConfig
 └── bin.ts         # composition root
 web/               # React + Vite editor (built to dist/web/)
+docs/              # Static landing page, ready for GitHub Pages
 rest/              # REST Client .http scenarios
 ```
 
